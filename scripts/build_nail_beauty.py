@@ -159,18 +159,37 @@ for x in range(-FR, W + 2 * FR, 2 * FR):
     pd.ellipse(((x - FR) * S, (FY0 - FR) * S, (x + FR) * S, (FY0 + FR) * S), fill=255)
 pm = pm.resize((W, H), Image.LANCZOS)
 
-def caption_layer(kecil, besar, info=None):
-    """Caption strip (W x 520, or 700 with info) for photo slides: small italic line over a big rounded
-    one and an optional smaller detail line (time, address), in the wordmark's ink with the same white
-    keyline, no veil or shadow. Fonts under NAIL_FONTS."""
-    cap = Image.new('RGBA', (W, 700 if info else 520), (0, 0, 0, 0)); d = ImageDraw.Draw(cap)
-    f1 = ImageFont.truetype(FONTS + 'PlayfairDisplay-Italic.ttf', 104); f1.set_variation_by_axes([700])
-    f2 = ImageFont.truetype(FONTS + 'Nunito.ttf', 184); f2.set_variation_by_axes([1000])
-    d.text((W // 2, 120), kecil, font=f1, fill=INK, anchor='mm')
-    d.text((W // 2, 310), besar, font=f2, fill=INK, anchor='mm')
+def caption_layer(kecil, besar, pil=None, info=None, lebar=1080, jarak=34):
+    """Caption lockup for photo slides, cropped tight (lebar + keyline wide): a small italic line, a big
+    rounded line and an optional detail line are each sized so their ink is exactly `lebar` wide, with an
+    optional centred pill (time) between them; every row sits `jarak` px of ink-to-ink below the last.
+    Wordmark ink with the same white keyline, no veil or shadow. Fonts under NAIL_FONTS."""
+    PAD = 16
+    def baris(teks, berkas, berat):
+        f = ImageFont.truetype(FONTS + berkas, 200); f.set_variation_by_axes([berat])
+        x0, _, x1, _ = f.getbbox(teks)
+        f = ImageFont.truetype(FONTS + berkas, round(200 * lebar / (x1 - x0))); f.set_variation_by_axes([berat])
+        x0, y0, x1, y1 = f.getbbox(teks)
+        im = Image.new('RGBA', (x1 - x0, y1 - y0), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((-x0, -y0), teks, font=f, fill=INK)
+        return im.resize((lebar, im.height), Image.LANCZOS)
+    rows = [baris(kecil, 'PlayfairDisplay-Italic.ttf', 700), baris(besar, 'Nunito.ttf', 1000)]
+    if pil:
+        f = ImageFont.truetype(FONTS + 'Nunito.ttf', round(lebar * .062)); f.set_variation_by_axes([900])
+        x0, y0, x1, y1 = f.getbbox(pil)
+        ph = round((y1 - y0) * 2.1); pw = x1 - x0 + ph
+        im = Image.new('RGBA', (pw, ph), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((0, 0, pw - 1, ph - 1), ph // 2, fill=INK)
+        d.text((pw // 2, ph // 2), pil, font=f, fill=(255, 255, 255), anchor='mm')
+        rows.append(im)
     if info:
-        f3 = ImageFont.truetype(FONTS + 'Nunito.ttf', 68); f3.set_variation_by_axes([900])
-        d.text((W // 2, 490), info, font=f3, fill=INK, anchor='mm')
+        rows.append(baris(info, 'Nunito.ttf', 900))
+    tinggi = sum(r.height for r in rows) + jarak * (len(rows) - 1)
+    cap = Image.new('RGBA', (lebar + 2 * PAD, tinggi + 2 * PAD), (0, 0, 0, 0))
+    y = PAD
+    for r in rows:
+        cap.alpha_composite(r, (PAD + (lebar - r.width) // 2, y))
+        y += r.height + jarak
     key = cap.getchannel('A').point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(21)).filter(ImageFilter.GaussianBlur(1.5))
     putih = Image.new('RGBA', cap.size, (255, 255, 255, 255)); putih.putalpha(key)
     putih.alpha_composite(cap)

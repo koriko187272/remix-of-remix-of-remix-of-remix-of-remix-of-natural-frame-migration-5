@@ -208,3 +208,4 @@
 
 - [x] Feed dan Story "Malam Ini Seru-seruan": naikkan foto, rapikan teks
 - [x] Feed dan Story "Malam Ini Seru-seruan": tambah alamat "Jl. Cimanuk, sebelah pom bensin" dan jam 17.00 – selesai (dari poster akustik)
+- [x] Feed dan Story "Malam Ini Seru-seruan": tulisan dirapatkan, tiap baris sama lebar, jam dalam pil

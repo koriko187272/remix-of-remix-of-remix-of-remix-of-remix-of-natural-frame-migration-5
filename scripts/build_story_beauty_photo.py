@@ -30,12 +30,10 @@ HY = 0 if FEED else TOP + HEADER_DROP
 story.paste(logo, (LOGO_BOX[0], LOGO_BOX[1] + HY), logo)
 story.paste(word_keyline, (WORD_POS[0], WORD_POS[1] + HY), word_keyline)
 story.paste(word_big, (WORD_POS[0], WORD_POS[1] + HY), word_big)
-# Optional caption on the photo: TEKS="small line|big line[|detail line]", block top at TEKS_Y (see caption_layer).
+# Optional caption on the photo: TEKS="small line|big line[|pill[|detail line]]", block top at TEKS_Y,
+# ink width TEKS_LEBAR (1080 clears the logo and wordmark when level with them); see caption_layer.
 if os.environ.get('TEKS'):
-    cap = caption_layer(*os.environ['TEKS'].split('|'))
-    # TEKS_SKALA shrinks the caption so it clears the logo and wordmark when it sits level with them.
-    k = float(os.environ.get('TEKS_SKALA', 1))
-    cap = cap.resize((round(W * k), round(cap.height * k)), Image.LANCZOS)
+    cap = caption_layer(*os.environ['TEKS'].split('|'), lebar=int(os.environ.get('TEKS_LEBAR', 1080)))
     story.paste(cap, ((W - cap.width) // 2, int(os.environ.get('TEKS_Y', 930))), cap)
 if FEED:
     story.paste(base, (0, SH - H), pm)
