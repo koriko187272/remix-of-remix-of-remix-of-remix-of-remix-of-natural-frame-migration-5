@@ -3,7 +3,7 @@ the photo fills the canvas, the Beauty logo and keylined wordmark sit on it and 
 contact footer closes it; no veil, title or shadow. Photos are 3:4 PNGs already passed through
 scripts/beauty_light.py and scripts/perbesar_foto.py. Environment as build_nail_beauty.py
 (BEAUTY_BASE, NAIL_LOGO_FROM). Usage: build_hair_beauty.py OUT.png PHOTO.png
-Optional env: CENTER_Y (vertical crop centering 0-1), TEKS="small line|big line" with TEKS_Y (caption_layer)."""
+Optional env: CENTER_Y (vertical crop centering 0-1), TEKS="small line|big line[|detail line]" with TEKS_Y (caption_layer)."""
 import os, sys
 OUTPUT, PHOTO = sys.argv[1], sys.argv[2]
 sys.argv = [sys.argv[0], os.path.dirname(OUTPUT) + '/nail-frame/']

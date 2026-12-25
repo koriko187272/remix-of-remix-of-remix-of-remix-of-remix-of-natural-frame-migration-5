@@ -205,3 +205,6 @@
 
 - [x] Cewek Terbaru: Story 9:16 "Jangan lupa malam ini seru-seruan!" dari foto dua karyawan bertopi Santa, logo dan pita bawah Beauty
 - [x] Cewek Terbaru: versi feed 3:4 dari foto dan tulisan yang sama
+
+- [x] Feed dan Story "Malam Ini Seru-seruan": naikkan foto, rapikan teks
+- [x] Feed dan Story "Malam Ini Seru-seruan": tambah alamat "Jl. Cimanuk, sebelah pom bensin" dan jam 17.00 – selesai (dari poster akustik)
