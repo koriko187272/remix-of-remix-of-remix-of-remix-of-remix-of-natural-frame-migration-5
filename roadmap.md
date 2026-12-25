@@ -210,3 +210,5 @@
 - [x] Feed dan Story "Malam Ini Seru-seruan": tambah alamat "Jl. Cimanuk, sebelah pom bensin" dan jam 17.00 – selesai (dari poster akustik)
 - [x] Feed dan Story "Malam Ini Seru-seruan": tulisan dirapatkan, tiap baris sama lebar, jam dalam pil
 - [x] Feed dan Story "Malam Ini Seru-seruan": baris alamat dihapus, tulisan diturunkan sedikit
+
+- [x] Cewek Terbaru: Feed dan Story "Akustik Malam Natal" dari foto Simatakaca tampil, foto diberi beauty light, hanya judul acara

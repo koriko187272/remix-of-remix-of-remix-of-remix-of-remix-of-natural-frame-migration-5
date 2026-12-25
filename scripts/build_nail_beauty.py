@@ -195,6 +195,16 @@ def caption_layer(kecil, besar, pil=None, info=None, lebar=1080, jarak=34):
     putih.alpha_composite(cap)
     return putih
 
+def judul_art_layer(path, lebar, garis=(14, 12, 12)):
+    """Ready-made title lettering (transparent PNG, e.g. src/assets/ggs-judul-akustik-malam-natal.png) scaled to
+    `lebar` wide with a dark keyline round it, so the light letters read on any part of a photo."""
+    PAD = 30
+    art = Image.open(path).convert('RGBA'); art = art.resize((lebar, round(art.height * lebar / art.width)), Image.LANCZOS)
+    lay = Image.new('RGBA', (lebar + 2 * PAD, art.height + 2 * PAD), (0, 0, 0, 0)); lay.alpha_composite(art, (PAD, PAD))
+    key = lay.getchannel('A').point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(35)).filter(ImageFilter.GaussianBlur(2))
+    out = Image.new('RGBA', lay.size, garis + (255,)); out.putalpha(key); out.alpha_composite(lay)
+    return out
+
 # --- pages (other full-frame Beauty slides exec everything above this marker)
 for stem, number in PAGES:
     photo = Image.open(PHOTOS + stem + '.png').convert('RGB')

@@ -15,6 +15,10 @@ img = tajam(img, 1.2, 50, 2)
 if os.environ.get('TEKS'):
     cap = caption_layer(*os.environ['TEKS'].split('|'), lebar=int(os.environ.get('TEKS_LEBAR', 1080)))
     img.paste(cap, ((W - cap.width) // 2, int(os.environ.get('TEKS_Y', 800))), cap)
+# Optional title lettering instead of (or with) the caption: JUDUL_ART=transparent PNG, JUDUL_W wide, top at JUDUL_Y.
+if os.environ.get('JUDUL_ART'):
+    jd = judul_art_layer(os.environ['JUDUL_ART'], int(os.environ.get('JUDUL_W', 1500)))
+    img.paste(jd, ((W - jd.width) // 2, int(os.environ.get('JUDUL_Y', 1000))), jd)
 img.paste(logo, LOGO_BOX, logo)
 img.paste(word_keyline, WORD_POS, word_keyline)
 img.paste(word_big, WORD_POS, word_big)

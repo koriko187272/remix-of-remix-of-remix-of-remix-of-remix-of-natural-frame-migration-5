@@ -41,6 +41,8 @@ import hairDuo from "@/assets/ggs-beauty-hair-curly-we-are-open.png";
 import perkenalkanKuKuku from "@/assets/ggs-beauty-perkenalkan-ku-kuku.png";
 import nailNatal from "@/assets/ggs-beauty-nail-art-natal-we-are-open.png";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4";
+import feedAkustikFoto from "@/assets/ggs-beauty-feed-akustik-malam-natal-foto.png";
+import storyAkustikFoto from "@/assets/ggs-beauty-story-akustik-malam-natal-foto.png";
 import feedSeru from "@/assets/ggs-beauty-feed-malam-ini-seru-seruan.png";
 import storySeru from "@/assets/ggs-beauty-story-malam-ini-seru-seruan.png";
 import storyPedicure from "@/assets/ggs-beauty-story-pedicure-full.png";
@@ -137,6 +139,8 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
+  { label: "Feed Akustik Malam Natal (Foto)", src: feedAkustikFoto, file: "ggs-beauty-feed-akustik-malam-natal-foto-HD.png", alt: "Feed 3:4 GGS Beauty: foto penuh Simatakaca bernyanyi sambil bermain gitar akustik di depan poster GGS Salon Beauty & Spa, dengan balon merah dan hiasan Natal, judul Akustik Malam Natal di atasnya, logo Beauty dan pita bawah berisi Instagram dan nomor WhatsApp" },
+  { label: "Story Akustik Malam Natal (Foto)", src: storyAkustikFoto, file: "ggs-beauty-story-akustik-malam-natal-foto-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty: foto penuh Simatakaca bernyanyi sambil bermain gitar akustik di depan poster GGS Salon Beauty & Spa, dengan balon merah dan hiasan Natal, judul Akustik Malam Natal di atasnya, logo Beauty dan pita bawah berisi Instagram dan nomor WhatsApp" },
   { label: "Feed Malam Ini Seru-seruan", src: feedSeru, file: "ggs-beauty-feed-malam-ini-seru-seruan-HD.png", alt: "Feed 3:4 GGS Beauty: foto penuh dua karyawan GGS Beauty bertopi Santa dan berompi marun di meja nail art, dengan pohon bunga sakura, balon merah dan hiasan pohon Natal Merry Christmas, tulisan Jangan lupa malam ini seru-seruan!, pukul 17.00 sampai selesai, di atas mereka, logo Beauty dan pita bawah berisi Instagram dan nomor WhatsApp" },
   { label: "Story Malam Ini Seru-seruan", src: storySeru, file: "ggs-beauty-story-malam-ini-seru-seruan-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty: foto penuh dua karyawan GGS Beauty bertopi Santa dan berompi marun di meja nail art, dengan pohon bunga sakura, balon merah dan hiasan pohon Natal Merry Christmas, tulisan Jangan lupa malam ini seru-seruan!, pukul 17.00 sampai selesai, di atas mereka, logo Beauty dan pita bawah berisi Instagram dan nomor WhatsApp" },
   { label: "Loker Terapis Cewek", src: lokerBeauty, file: "ggs-beauty-loker-terapis-papan-ai.png", width: 1536, height: 2048, alt: "Poster AI loker GGS Beauty: terapis berblazer pink memegang papan Lowongan Kerja Terapis Cewek di pintu salon pink, sudut pandang rendah seperti contoh. Berpengalaman di salon dan spa, jujur, disiplin dan bertanggung jawab, ramah dan komunikatif, menjaga kebersihan diri dan area kerja, mampu bekerja sama dalam tim. Kirim CV via WhatsApp 0823-4277-7723." },

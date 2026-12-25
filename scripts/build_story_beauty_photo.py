@@ -35,6 +35,10 @@ story.paste(word_big, (WORD_POS[0], WORD_POS[1] + HY), word_big)
 if os.environ.get('TEKS'):
     cap = caption_layer(*os.environ['TEKS'].split('|'), lebar=int(os.environ.get('TEKS_LEBAR', 1080)))
     story.paste(cap, ((W - cap.width) // 2, int(os.environ.get('TEKS_Y', 930))), cap)
+# Optional title lettering instead of (or with) the caption: JUDUL_ART=transparent PNG, JUDUL_W wide, top at JUDUL_Y.
+if os.environ.get('JUDUL_ART'):
+    jd = judul_art_layer(os.environ['JUDUL_ART'], int(os.environ.get('JUDUL_W', 1500)))
+    story.paste(jd, ((W - jd.width) // 2, int(os.environ.get('JUDUL_Y', 1000))), jd)
 if FEED:
     story.paste(base, (0, SH - H), pm)
     story.save(OUTPUT, optimize=True)
