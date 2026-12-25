@@ -159,6 +159,19 @@ for x in range(-FR, W + 2 * FR, 2 * FR):
     pd.ellipse(((x - FR) * S, (FY0 - FR) * S, (x + FR) * S, (FY0 + FR) * S), fill=255)
 pm = pm.resize((W, H), Image.LANCZOS)
 
+def caption_layer(kecil, besar):
+    """Two-line caption strip (W x 520) for photo slides: small italic line over a big rounded one, in the
+    wordmark's ink with the same white keyline, no veil or shadow. Fonts under NAIL_FONTS."""
+    cap = Image.new('RGBA', (W, 520), (0, 0, 0, 0)); d = ImageDraw.Draw(cap)
+    f1 = ImageFont.truetype(FONTS + 'PlayfairDisplay-Italic.ttf', 104); f1.set_variation_by_axes([700])
+    f2 = ImageFont.truetype(FONTS + 'Nunito.ttf', 196); f2.set_variation_by_axes([1000])
+    d.text((W // 2, 120), kecil, font=f1, fill=INK, anchor='mm')
+    d.text((W // 2, 320), besar, font=f2, fill=INK, anchor='mm')
+    key = cap.getchannel('A').point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(21)).filter(ImageFilter.GaussianBlur(1.5))
+    putih = Image.new('RGBA', cap.size, (255, 255, 255, 255)); putih.putalpha(key)
+    putih.alpha_composite(cap)
+    return putih
+
 # --- pages (other full-frame Beauty slides exec everything above this marker)
 for stem, number in PAGES:
     photo = Image.open(PHOTOS + stem + '.png').convert('RGB')

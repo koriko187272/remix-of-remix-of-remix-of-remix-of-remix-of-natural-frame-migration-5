@@ -202,3 +202,6 @@
 - [x] Promo Keratin + Akustik & DJ: foto dibuat ulang dengan AI jadi satu gambar gabungan (pemilik keratin, Simatakaca, DJ HEALZ), bukan foto bulat muka saja
 - [x] Promo Keratin + Akustik & DJ: wajah pemilik, Simatakaca dan DJ HEALZ di gambar gabungan harus sama dengan foto aslinya
 - [x] Promo Keratin + Akustik & DJ: muka jangan menempel ke penyanyi (beri jarak antara pelanggan/pemilik dan Simatakaca)
+
+- [x] Cewek Terbaru: Story 9:16 "Jangan lupa malam ini seru-seruan!" dari foto dua karyawan bertopi Santa, logo dan pita bawah Beauty
+- [x] Cewek Terbaru: versi feed 3:4 dari foto dan tulisan yang sama
