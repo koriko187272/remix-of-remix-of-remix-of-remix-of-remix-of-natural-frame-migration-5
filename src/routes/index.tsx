@@ -80,6 +80,7 @@ import notaNail from "@/assets/ggs-beauty-nota-nail-art-a4.png";
 import formulirCustomer from "@/assets/ggs-beauty-formulir-customer-a4.png";
 import kalender2027 from "@/assets/ggs-beauty-kalender-2027.png";
 import overlayAkhirTahun from "@/assets/ggs-overlay-teks-promo-akhir-tahun.png";
+import frameBersama from "@/assets/ggs-frame-bersama-feed.png";
 import reelsPijatan from "@/assets/ggs-reels-sampul-pijatan-barber.png";
 import { PakemCowok } from "@/components/pakem-cowok";
 import { siapkanUnduhan, unduh } from "@/lib/unduh";
@@ -215,6 +216,10 @@ const OVERLAY: Poster[] = [
   { label: "Promo Akhir Tahun", src: overlayAkhirTahun, file: "ggs-overlay-teks-promo-akhir-tahun.png", width: 1431, height: 612, overlay: true, alt: "Teks overlay video berlatar transparan untuk ditempel di pinggir kiri frame: tiga pita rata kiri, hitam bertulisan emas Masa akhir tahun caludi, merah muda bertulisan putih harus gaya bareng GGS, hitam bertulisan emas Promo 30%" },
 ];
 
+const FRAME: Poster[] = [
+  { label: "Frame Bersama (Feed)", src: frameBersama, file: "ggs-frame-bersama-feed.png", overlay: true, alt: "Frame kosong GGS Beauty dan GGS Barber ukuran feed berlatar transparan, tanpa foto: logo Beauty, tulisan Beauty x Barber dan logo Barber di atas, pita bawah merah muda dan emas dengan Book Now! serta kontak kedua brand" },
+];
+
 const HASIL_COWOK: Poster[] = [
   { label: "Before After Taper x Fringe", src: beforeAfterTaperFringe, file: "ggs-cowok-before-after-taper-fringe-HD.png", alt: "GGS Barber Hairstudio, potongan Taper x Fringe: Before hitam putih, pelanggan berkaus hitam dengan rambut tebal menutupi telinga, After berwarna, poni rata dengan taper rapi di samping; @hairstudio.ggs.grt, Book Now, 0813-3335-9200" },
   { label: "Before After", src: beforeAfterCowok, file: "ggs-cowok-before-after-potongan-HD.png", alt: "GGS Barber Hairstudio, perbedaan potongan Oldschool: Before hitam putih, pelanggan berambut tebal memakai kain cukur, After berwarna, potongan rapi dengan fade di samping, capster berkaus kuning GGS Studio di belakangnya; @hairstudio.ggs.grt, Book Now, 0813-3335-9200" },
@@ -228,6 +233,7 @@ const GROUPS = [
   { label: "Hari Ini Libur", posters: LIBUR },
   { label: "Pakem Cowok", posters: [] },
   { label: "Cewek Terbaru", posters: CEWEK_TERBARU },
+  { label: "Frame Kosong", posters: FRAME },
   { label: "Konten Lucu", posters: KONTEN_LUCU },
   { label: "Contact Center", posters: CONTACT },
   { label: "Papan Ruangan", posters: PAPAN },

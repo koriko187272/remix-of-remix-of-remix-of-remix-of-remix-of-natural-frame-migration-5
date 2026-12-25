@@ -212,3 +212,5 @@
 - [x] Feed dan Story "Malam Ini Seru-seruan": baris alamat dihapus, tulisan diturunkan sedikit
 
 - [x] Cewek Terbaru: Feed dan Story "Akustik Malam Natal" dari foto Simatakaca tampil, foto diberi beauty light, hanya judul acara
+
+- [x] Frame Kosong: frame bersama Beauty + Barber ukuran feed, PNG transparan tanpa foto
