@@ -293,7 +293,7 @@ function Index() {
         {p.video ? (
           <video key={p.src} src={p.src} poster={p.video.poster} aria-label={p.alt} controls loop playsInline preload="metadata" className="aspect-[3/4] w-full bg-paper shadow-poster" />
         ) : (
-          <img key={p.src} src={p.src} alt={p.alt} width={p.width ?? 2160} height={p.height ?? 2880} fetchPriority="high" className={p.overlay ? "h-auto w-full rounded-xl bg-[repeating-conic-gradient(#d4d4d8_0_25%,#f4f4f5_0_50%)] bg-[length:24px_24px] p-4" : "h-auto w-full shadow-poster"} />
+          <img key={p.src} src={p.src} alt={p.alt} width={p.width ?? 2160} height={p.height ?? 2880} fetchPriority="high" className={p.overlay ? `h-auto w-full bg-[repeating-conic-gradient(#d4d4d8_0_25%,#f4f4f5_0_50%)] bg-[length:24px_24px] ${p.width ? "rounded-xl p-4" : "shadow-poster"}` : "h-auto w-full shadow-poster"} />
         )}
         <button
           type="button"
