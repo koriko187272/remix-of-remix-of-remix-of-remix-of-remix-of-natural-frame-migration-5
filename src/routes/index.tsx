@@ -68,6 +68,7 @@ import sopSapaan from "@/assets/ggs-sop-karyawan-kata-sapaan.png";
 import sopTanggung from "@/assets/ggs-sop-karyawan-tanggung-jawab-sanksi.png";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png";
 import jamBuka from "@/assets/ggs-jam-buka-beauty-barber.png";
+import bukaKembali from "@/assets/ggs-buka-kembali-13-beauty-barber.png";
 import hariIbu from "@/assets/ggs-hari-ibu-beauty-barber.png";
 import merryChristmas from "@/assets/ggs-merry-christmas-santa-nyatok.png";
 import storyMerryChristmas from "@/assets/ggs-story-merry-christmas-santa-nyatok.png";
@@ -102,6 +103,7 @@ export const Route = createFileRoute("/")({
 type Poster = { label: string; src: string; file: string; alt: string; width?: number; height?: number; video?: { poster: string }; overlay?: boolean };
 
 const PROMO: Poster[] = [
+  { label: "Buka Kembali 13.00", src: bukaKembali, file: "ggs-buka-kembali-13-beauty-barber-HD.png", alt: "Pengumuman GGS Beauty dan GGS Barber: Buka Kembali, hari ini kami buka mulai pukul 13.00, dengan foto ruang salon GGS Beauty dan ruang GGS Barber, header dan footer kedua brand" },
   { label: "Merry Christmas", src: merryChristmas, file: "ggs-merry-christmas-beauty-barber-HD.png", alt: "GGS Beauty dan GGS Barber, ucapan Merry Christmas 25 Desember 2026: Santa kartun keluar dari postingan feed, tangannya menjulur melewati kolom caption dan menarik rambut pelanggan kartun ke atas dengan catokan di salon pink" },
   { label: "Story Merry Christmas", src: storyMerryChristmas, file: "ggs-story-merry-christmas-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty dan GGS Barber, ucapan Merry Christmas 25 Desember 2026: merah penuh sampai tepi atas, Santa kartun keluar dari postingan feed dan menarik rambut pelanggan kartun ke atas dengan catokan" },
   { label: "Merry Christmas Cowok", src: merryChristmasCowok, file: "ggs-merry-christmas-cowok-HD.png", alt: "GGS Barber, ucapan Merry Christmas 25 Desember 2026 versi cowok: latar hitam, Santa kartun keluar dari postingan feed, menarik rambut pelanggan cowok kartun ke atas dan siap mengguntingnya dengan gunting emas di barbershop" },

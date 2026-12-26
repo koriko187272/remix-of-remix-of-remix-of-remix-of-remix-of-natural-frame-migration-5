@@ -215,3 +215,4 @@
 
 - [x] Frame Kosong: frame bersama Beauty + Barber ukuran feed, PNG transparan tanpa foto
 - [x] Frame Kosong: tampilan frame di halaman sama besar dengan poster feed (tanpa jarak tepi)
+- [x] Poster bersama "Buka Kembali" hari ini pukul 13.00 (Promo Bersama, slide pertama)

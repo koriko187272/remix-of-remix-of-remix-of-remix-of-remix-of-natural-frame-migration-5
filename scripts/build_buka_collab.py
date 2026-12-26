@@ -1,12 +1,14 @@
 """GGS Beauty x GGS Barber "We Are Open" poster, 2160x2880: one card per brand with a photo of its room, the day and
 the opening hours, under the lifted header and two-brand footer (build_contact_center_collab.py above its
-"# --- content" marker). Run with COLLAB_DIR holding collab.png, fonts/ and the two room photos named in BRANDS."""
+"# --- content" marker). Run with COLLAB_DIR holding collab.png, fonts/ and the two room photos named in BRANDS.
+Env TEKS, HARI and JAM reword it for a notice such as "Buka Kembali" today at 13.00."""
 import os, sys
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_contact_center_collab.py')).read().split('# --- content')[0])
-KICKER, TITLE, SUB = 'J A M   B U K A', 'We Are Open', 'Kami tunggu kedatangan Anda'
+KICKER, TITLE, SUB = os.environ.get('TEKS', 'J A M   B U K A|We Are Open|Kami tunggu kedatangan Anda').split('|')   # env TEKS="kicker|title|subline"
 # brand, tagline, day, hours, photo file, photo vertical centering (0 top, 1 bottom), main colour, accent, text on main colour
 BRANDS = [('GGS Beauty', 'S A L O N   &   S P A', 'SETIAP HARI', '09.00 – 21.00', 'beauty.jpg', .43, WINE, ROSE, BLUSH),
           ('GGS Barber', 'B A R B E R   H A I R S T U D I O', 'MINGGU', '08.00 – 22.00', 'barber.jpg', .84, INK, GOLD, GL)]
+if os.environ.get('HARI'): BRANDS = [(b[0], b[1], os.environ['HARI'], os.environ.get('JAM', b[3])) + b[4:] for b in BRANDS]   # same day and hours on both cards (one-off notices)
 d = ImageDraw.Draw(img)
 kf = F('dmsans', 46, 700); kw = d.textlength(KICKER, font=kf)
 d.rounded_rectangle((CX - kw / 2 - 62, 598, CX + kw / 2 + 62, 694), radius=48, fill=INK); d.text((CX, 646), KICKER, font=kf, fill=BLUSH, anchor='mm')
