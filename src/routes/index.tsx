@@ -69,6 +69,7 @@ import sopTanggung from "@/assets/ggs-sop-karyawan-tanggung-jawab-sanksi.png";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png";
 import jamBuka from "@/assets/ggs-jam-buka-beauty-barber.png";
 import bukaKembali from "@/assets/ggs-buka-kembali-13-beauty-barber.png";
+import bukaKembaliWajah from "@/assets/ggs-kita-buka-kembali-wajah-beauty-barber.png";
 import hariIbu from "@/assets/ggs-hari-ibu-beauty-barber.png";
 import merryChristmas from "@/assets/ggs-merry-christmas-santa-nyatok.png";
 import storyMerryChristmas from "@/assets/ggs-story-merry-christmas-santa-nyatok.png";
@@ -103,6 +104,7 @@ export const Route = createFileRoute("/")({
 type Poster = { label: string; src: string; file: string; alt: string; width?: number; height?: number; video?: { poster: string }; overlay?: boolean };
 
 const PROMO: Poster[] = [
+  { label: "Kita Buka Kembali (Wajah)", src: bukaKembaliWajah, file: "ggs-kita-buka-kembali-wajah-beauty-barber-HD.png", alt: "Pengumuman GGS Beauty dan GGS Barber: Kita Buka Kembali, hari ini mulai pukul 13.00, dengan foto satu wajah yang setengahnya perempuan berambut panjang di latar merah muda dan setengahnya laki-laki berambut pendek di latar gelap" },
   { label: "Buka Kembali 13.00", src: bukaKembali, file: "ggs-buka-kembali-13-beauty-barber-HD.png", alt: "Pengumuman GGS Beauty dan GGS Barber: Buka Kembali, hari ini kami buka mulai pukul 13.00, dengan foto ruang salon GGS Beauty dan ruang GGS Barber, header dan footer kedua brand" },
   { label: "Merry Christmas", src: merryChristmas, file: "ggs-merry-christmas-beauty-barber-HD.png", alt: "GGS Beauty dan GGS Barber, ucapan Merry Christmas 25 Desember 2026: Santa kartun keluar dari postingan feed, tangannya menjulur melewati kolom caption dan menarik rambut pelanggan kartun ke atas dengan catokan di salon pink" },
   { label: "Story Merry Christmas", src: storyMerryChristmas, file: "ggs-story-merry-christmas-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty dan GGS Barber, ucapan Merry Christmas 25 Desember 2026: merah penuh sampai tepi atas, Santa kartun keluar dari postingan feed dan menarik rambut pelanggan kartun ke atas dengan catokan" },
