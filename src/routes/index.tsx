@@ -41,6 +41,8 @@ import hairDuo from "@/assets/ggs-beauty-hair-curly-we-are-open.png";
 import perkenalkanKuKuku from "@/assets/ggs-beauty-perkenalkan-ku-kuku.png";
 import nailNatal from "@/assets/ggs-beauty-nail-art-natal-we-are-open.png";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4";
+import feedSyifa from "@/assets/ggs-beauty-feed-hidup-baru-syifa.png";
+import storySyifa from "@/assets/ggs-beauty-story-hidup-baru-syifa.png";
 import feedAkustikFoto from "@/assets/ggs-beauty-feed-akustik-malam-natal-foto.png";
 import storyAkustikFoto from "@/assets/ggs-beauty-story-akustik-malam-natal-foto.png";
 import feedSeru from "@/assets/ggs-beauty-feed-malam-ini-seru-seruan.png";
@@ -144,6 +146,8 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
+  { label: "Feed Hidup Baru Syifa", src: feedSyifa, file: "ggs-beauty-feed-hidup-baru-syifa-HD.png", alt: "Feed 3:4 GGS Beauty: foto penuh rombongan GGS bersama pengantin di pelaminan bertirai merah dan bunga putih, dengan logo Beauty, tulisan Selamat menempuh hidup baru, Syifa, pil Capster GGS Beauty dan pita kontak di bawah" },
+  { label: "Story Hidup Baru Syifa", src: storySyifa, file: "ggs-beauty-story-hidup-baru-syifa-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty: foto penuh rombongan GGS bersama pengantin di pelaminan bertirai merah dan bunga putih, dengan logo Beauty, tulisan Selamat menempuh hidup baru, Syifa, pil Capster GGS Beauty dan pita kontak di bawah" },
   { label: "Feed Akustik Malam Natal (Foto)", src: feedAkustikFoto, file: "ggs-beauty-feed-akustik-malam-natal-foto-HD.png", alt: "Feed 3:4 GGS Beauty: foto penuh Simatakaca bernyanyi sambil bermain gitar akustik di depan poster GGS Salon Beauty & Spa, dengan balon merah dan hiasan Natal, judul Akustik Malam Natal di atasnya, logo Beauty dan pita bawah berisi Instagram dan nomor WhatsApp" },
   { label: "Story Akustik Malam Natal (Foto)", src: storyAkustikFoto, file: "ggs-beauty-story-akustik-malam-natal-foto-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty: foto penuh Simatakaca bernyanyi sambil bermain gitar akustik di depan poster GGS Salon Beauty & Spa, dengan balon merah dan hiasan Natal, judul Akustik Malam Natal di atasnya, logo Beauty dan pita bawah berisi Instagram dan nomor WhatsApp" },
   { label: "Feed Malam Ini Seru-seruan", src: feedSeru, file: "ggs-beauty-feed-malam-ini-seru-seruan-HD.png", alt: "Feed 3:4 GGS Beauty: foto penuh dua karyawan GGS Beauty bertopi Santa dan berompi marun di meja nail art, dengan pohon bunga sakura, balon merah dan hiasan pohon Natal Merry Christmas, tulisan Jangan lupa malam ini seru-seruan!, pukul 17.00 sampai selesai, di atas mereka, logo Beauty dan pita bawah berisi Instagram dan nomor WhatsApp" },

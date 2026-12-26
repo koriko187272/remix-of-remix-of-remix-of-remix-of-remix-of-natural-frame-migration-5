@@ -217,3 +217,4 @@
 - [x] Frame Kosong: tampilan frame di halaman sama besar dengan poster feed (tanpa jarak tepi)
 - [x] Poster bersama "Buka Kembali" hari ini pukul 13.00 (Promo Bersama, slide pertama)
 - [x] Poster bersama "Kita Buka Kembali" dengan wajah setengah cewek setengah cowok (Promo Bersama, slide pertama)
+- [x] Ucapan "Selamat menempuh hidup baru, Syifa — Capster GGS Beauty" dari foto pernikahan, Feed dan Story (Cewek Terbaru, paling atas)
