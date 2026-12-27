@@ -4,7 +4,7 @@ bokeh of the finished Nataru poster (COLLAB_DIR/nataru.png), and the title block
 red/gold category tabs. Env for another promo look (Desember Ceria): ART (finished poster whose side bokeh becomes the background,
 default COLLAB_DIR/nataru.png), JUDUL (transparent one-line title PNG used instead of the lettering cut from ART), PROMO (pill words after
 the brand) and BINGKAI (a paper-frame poster, the collab poster: its header rows replace the input's, so an already
-re-dressed slide can be the input; its footer ribbons are keyed again from the input) and TERANG (how far the bokeh is washed to cream, default .35). Usage: build_harga_nataru.py <in.png> <out.png> <beauty|cowok> <tab index> <tab,tab,...>"""
+re-dressed slide can be the input; its footer ribbons are keyed again from the input) and TERANG (how far the bokeh is washed to cream, default .35), NAIK (px the title block moves up, for two rows of tabs). More tabs than fit one row are drawn in two rows. Usage: build_harga_nataru.py <in.png> <out.png> <beauty|cowok> <tab index> <tab,tab,...>"""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -55,7 +55,7 @@ sh = Image.fromarray((np.asarray(sh, np.float32) * (1 - np.asarray(card, np.floa
 new.paste(Image.new('RGB', (W, H), (90, 20, 35)), (0, 0), sh); d = ImageDraw.Draw(new)
 
 # NATARU lettering cut from the artwork (with its baubles and holly), feathered into the bokeh
-th = 226 if cy0 > 900 else 208; LY = 472 if cy0 > 900 else 470   # below the poster's own header logos, which the crop leaves out
+th = 226 if cy0 > 900 else 208; LY = (472 if cy0 > 900 else 470) - int(os.environ.get('NAIK', 0))   # below the poster's own header logos, which the crop leaves out
 if os.environ.get('JUDUL'):                                      # a ready transparent title: no feathered box around it
     lt = Image.open(os.environ['JUDUL']).convert('RGBA'); lw = round(lt.width * th / lt.height); lt = lt.resize((lw, th), Image.LANCZOS)
     new.paste(lt, (CX - lw // 2, LY), lt)
@@ -68,11 +68,15 @@ pf = M(38, 800); pw = d.textlength(PILL, font=pf); py = LY + th + 6
 d.rounded_rectangle((CX - pw / 2 - 48, py, CX + pw / 2 + 48, py + 64), radius=32, fill=RED_D, outline=GL, width=3)
 d.text((CX, py + 32), PILL, font=pf, fill=(255, 255, 255), anchor='mm')
 tf = M(42, 700); pad, gap = 34, 14; ws = [d.textlength(t, font=tf) + 2 * pad for t in tabs]
-x = CX - (sum(ws) + gap * (len(ws) - 1)) / 2; ty0 = py + 82; ty1 = min(ty0 + 82, cy0 - 26)
-for j, (t, w) in enumerate(zip(tabs, ws)):
-    on = j == cur
-    d.rounded_rectangle((x, ty0, x + w, ty1), radius=41, fill=RED if on else (255, 250, 246), outline=RED if on else GL, width=4)
-    d.text((x + w / 2, (ty0 + ty1) / 2), t, font=tf, fill=(255, 255, 255) if on else RED_D, anchor='mm')
-    if on: d.polygon([(x + w / 2 - 20, ty1 - 1), (x + w / 2 + 20, ty1 - 1), (x + w / 2, ty1 + 20)], fill=RED)
-    x += w + gap
+n = len(tabs); two = sum(ws) + gap * (n - 1) > 1960                 # too many tabs for one row: two rows, split in half
+rows = [range(0, (n + 1) // 2), range((n + 1) // 2, n)] if two else [range(n)]
+ty0 = py + 82; th_ = min(82, (cy0 - 26 - ty0 - 12 * (len(rows) - 1)) // len(rows))
+for k, row in enumerate(rows):
+    x = CX - (sum(ws[j] for j in row) + gap * (len(row) - 1)) / 2; y0 = ty0 + k * (th_ + 12); y1 = y0 + th_
+    for j in row:
+        t, w = tabs[j], ws[j]; on = j == cur
+        d.rounded_rectangle((x, y0, x + w, y1), radius=41, fill=RED if on else (255, 250, 246), outline=RED if on else GL, width=4)
+        d.text((x + w / 2, (y0 + y1) / 2), t, font=tf, fill=(255, 255, 255) if on else RED_D, anchor='mm')
+        if on and k == len(rows) - 1: d.polygon([(x + w / 2 - 20, y1 - 1), (x + w / 2 + 20, y1 - 1), (x + w / 2, y1 + 20)], fill=RED)
+        x += w + gap
 new.save(out, optimize=True)

@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import harga1 from "@/assets/ggs-harga-desember-ceria-beauty-50-1-nail.png";
 import harga2 from "@/assets/ggs-harga-desember-ceria-beauty-50-2-hair.png";
-import harga3 from "@/assets/ggs-harga-desember-ceria-beauty-50-3-colour.png";
-import harga4 from "@/assets/ggs-harga-desember-ceria-beauty-50-4-treatment.png";
-import harga5 from "@/assets/ggs-harga-desember-ceria-beauty-50-5-massage.png";
-import harga6 from "@/assets/ggs-harga-desember-ceria-beauty-50-6-body.png";
-import harga7 from "@/assets/ggs-harga-desember-ceria-beauty-50-7-paket-anak.png";
+import harga3 from "@/assets/ggs-harga-desember-ceria-beauty-50-3-colouring.png";
+import harga4 from "@/assets/ggs-harga-desember-ceria-beauty-50-4-creambath.png";
+import harga5 from "@/assets/ggs-harga-desember-ceria-beauty-50-5-treatment.png";
+import harga6 from "@/assets/ggs-harga-desember-ceria-beauty-50-6-massage.png";
+import harga7 from "@/assets/ggs-harga-desember-ceria-beauty-50-7-face-menipedi.png";
+import harga8 from "@/assets/ggs-harga-desember-ceria-beauty-50-8-body.png";
+import harga9 from "@/assets/ggs-harga-desember-ceria-beauty-50-9-bundling.png";
+import harga10 from "@/assets/ggs-harga-desember-ceria-beauty-50-10-anak.png";
 import hargaCowok1 from "@/assets/ggs-harga-desember-ceria-cowok-50-1-hair-cut-addition.png";
 import hargaCowok2 from "@/assets/ggs-harga-desember-ceria-cowok-50-2-styling-paket.png";
 import beauty from "@/assets/ggs-feed-81-libur-tengah.png";
@@ -129,11 +132,14 @@ const PROMO: Poster[] = [
 const HARGA_BEAUTY: Poster[] = [
   { label: "Nail", src: harga1, file: "ggs-beauty-harga-promo-1-nail-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Nail: harga normal dicoret dan harga diskon 50%, kuku asli polos dan kuku asli kaki 35.000, motif dan aksesoris tidak diskon" },
   { label: "Hair", src: harga2, file: "ggs-beauty-harga-promo-2-hair-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Hair: Haircuts & Styling harga normal, tidak termasuk promo" },
-  { label: "Colour", src: harga3, file: "ggs-beauty-harga-promo-3-colour-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Colour: harga normal dicoret dan harga diskon 50%" },
-  { label: "Treatment", src: harga4, file: "ggs-beauty-harga-promo-4-treatment-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Treatment: harga normal dicoret dan harga diskon 50%" },
-  { label: "Massage", src: harga5, file: "ggs-beauty-harga-promo-5-massage-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Massage: harga normal dicoret dan harga diskon 50%" },
-  { label: "Body", src: harga6, file: "ggs-beauty-harga-promo-6-body-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Body: harga normal dicoret dan harga diskon 50%" },
-  { label: "Paket & Anak", src: harga7, file: "ggs-beauty-harga-promo-7-paket-anak-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Paket & Anak: Bundling Package harga normal (tidak termasuk promo), treatment anak diskon 50% kecuali potong rambut" },
+  { label: "Colouring", src: harga3, file: "ggs-beauty-harga-promo-3-colouring-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Colouring full warna tanpa bleaching, dengan bleaching dan highlight: harga normal dicoret dan harga diskon 50%" },
+  { label: "Creambath", src: harga4, file: "ggs-beauty-harga-promo-4-creambath-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Creambath: harga normal dicoret dan harga diskon 50%" },
+  { label: "Treatment", src: harga5, file: "ggs-beauty-harga-promo-5-treatment-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Hair Treatment, Keratin Treatment dan Keratin Smoothing: harga normal dicoret dan harga diskon 50%" },
+  { label: "Massage", src: harga6, file: "ggs-beauty-harga-promo-6-massage-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Massage: harga normal dicoret dan harga diskon 50%" },
+  { label: "Face & MeniPedi", src: harga7, file: "ggs-beauty-harga-promo-7-face-menipedi-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Face Treatment (totok wajah) dan MeniPedi: harga normal dicoret dan harga diskon 50%" },
+  { label: "Body", src: harga8, file: "ggs-beauty-harga-promo-8-body-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Body Treatment: harga normal dicoret dan harga diskon 50%" },
+  { label: "Bundling", src: harga9, file: "ggs-beauty-harga-promo-9-bundling-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Bundling Package harga normal, tidak termasuk promo" },
+  { label: "Anak", src: harga10, file: "ggs-beauty-harga-promo-10-anak-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Khusus Treatment Anak: diskon 50% kecuali potong rambut, nail art 35.000" },
 ];
 
 const HARGA_COWOK: Poster[] = [

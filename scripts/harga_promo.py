@@ -30,7 +30,8 @@ def promo_baris(name, normal, diskon=DISKON):
     if not diskon or name in TANPA_DISKON: return None
     return HARGA_KHUSUS.get(name) or harga_promo(normal, diskon)
 
-# (tab label, [(section title, [(treatment, normal price)])])
+# (tab label, [(section title, [(treatment, normal price)])]). One slide per tab: the owner wants Colouring, Creambath, Massage, Bundling and Anak
+# each on a slide of its own, never sharing one.
 SLIDES = [
     ('Nail', [('Nail Art & Design', [
         ('Press On Nail', '50.000 - 100.000'), ('Kuku asli polos/glitter', '50.000'),
@@ -44,20 +45,22 @@ SLIDES = [
         ('Curly rambut sambung', '55.000'), ('Catok rambut pendek', '40.000'), ('Catok rambut panjang', '45.000'),
         ('Catok rambut sambung', '50.000'), ('Potong rambut', '50.000'), ('Potong poni', '20.000'),
         ('Potong cuci catok', '85.000'), ('Potong cuci curly', '90.000'), ('Potong cuci blow', '85.000')])]),
-    ('Colour', [
+    ('Colouring', [
         ('Colouring Full Warna · No Bleaching', [('Pendek', '200.000 - 250.000'), ('Sedang', '250.000 - 450.000'), ('Panjang', '350.000 - 600.000')]),
         ('Colouring Full Warna · Bleaching', [('Pendek', '350.000 - 450.000'), ('Sedang', '400.000 - 600.000'), ('Panjang', '550.000 - 800.000')]),
+        ('Colouring Highlight', [('Pendek', '350.000'), ('Sedang', '450.000 - 700.000'), ('Panjang', '650.000 - 1.000.000')])]),
+    ('Creambath', [
         ('Creambath', [('Creambath cultusia', '80.000'), ('Creambath CBD', '120.000'), ('Creambath makarizo', '120.000'),
                        ('Creambath L’Oréal', '150.000'), ('Creambath L’Oréal warna', '175.000')])]),
     ('Treatment', [
         ('Hair Treatment', [('Masker ketombe', '150.000'), ('Treatment ketombe', '250.000'), ('Treatment kutu anak (1-5 th) + catok', '175.000'), ('Treatment kutu dewasa + catok', '200.000'),
                             ('Treatment rambut bercabang', '100.000')]),
         ('Keratin Treatment', [('Pendek (tipis - tebal)', '550.000'), ('Sedang (tipis - tebal)', '650.000 - 700.000'), ('Panjang', '600.000 - 800.000')]),
-        ('Keratin Smoothing', [('Pendek', '350.000'), ('Sedang', '450.000 - 550.000'), ('Panjang', '600.000 - 800.000')]),
-        ('Colouring Highlight', [('Pendek', '350.000'), ('Sedang', '450.000 - 700.000'), ('Panjang', '650.000 - 1.000.000')])]),
+        ('Keratin Smoothing', [('Pendek', '350.000'), ('Sedang', '450.000 - 550.000'), ('Panjang', '600.000 - 800.000')])]),
     ('Massage', [
         ('Massage Service', [('Full body massage 60 menit', '90.000'), ('Full body massage 90 menit', '120.000'), ('Reflexion 60 menit', '95.000'),
-                             ('Pijat urut tradisional khusus pria', 'Start 100K')]),
+                             ('Pijat urut tradisional khusus pria', 'Start 100K')])]),
+    ('Face & MeniPedi', [
         ('Face Treatment', [('Totok wajah + masker 45 menit', '65.000')]),
         ('MeniPedi', [('MeniPedi', '120.000'), ('Menicure', '70.000'), ('Pedicure', '80.000')])]),
     ('Body', [('Body Treatment', [
@@ -65,12 +68,12 @@ SLIDES = [
         ('Waxing kaki', '130.000'), ('Waxing tangan + kaki', '190.000'), ('Waxing ketiak + tangan + kaki', '230.000'),
         ('Bekam full body', '140.000'), ('Bekam punggung', '75.000'), ('Bekam tangan', '50.000'), ('Bekam kaki', '50.000'),
         ('Lulur scrub badan', '80.000'), ('Masker badan', '60.000'), ('Lulur + masker', '120.000')])]),
-    ('Paket & Anak', [('Bundling Package', [
+    ('Bundling', [('Bundling Package', [
         ('Body massage + reflexy · 90 menit', '140.000'), ('Body massage + kerok · 90 menit', '145.000'),
         ('Body massage + scrub + masker badan · 120 menit', '180.000'), ('Body massage + totok wajah · 90 menit', '155.000'),
         ('Body massage + reflexy + scrub · 120 menit', '200.000'), ('Body massage + reflexy + totok wajah · 120 menit', '200.000'),
-        ('Body massage + reflexy + kerok · 120 menit', '195.000'), ('Body massage + bekam', '170.000')]),
-        ('Khusus Treatment Anak', [
+        ('Body massage + reflexy + kerok · 120 menit', '195.000'), ('Body massage + bekam', '170.000')])]),
+    ('Anak', [('Khusus Treatment Anak', [
         ('Potong rambut', '70.000'), ('Nail art', '50.000'), ('Creambath', '80.000'), ('Treatment kutu (1-5 tahun)', '175.000')])]),
 ]
 

@@ -232,3 +232,4 @@
 - [x] Daftar harga Beauty dan Cowok: diskon 30% diganti 50% (yang tidak ikut promo tetap harga normal; kuku asli polos, kuku asli kaki dan nail art anak tetap 35.000)
 - [x] Slide Harga Beauty dan Cowok memakai tampilan Desember Ceria (judul balon satu baris, latar liburan, Senin 28 Des 2026)
 - [x] Poster Desember Ceria tanpa pita kertas hiasan di sekitar judul (pita kontak bawah tetap)
+- [x] Harga Beauty dipisah jadi 10 slide: Colouring (termasuk Highlight), Creambath, Massage, Face & MeniPedi, Bundling dan Anak masing-masing sendiri

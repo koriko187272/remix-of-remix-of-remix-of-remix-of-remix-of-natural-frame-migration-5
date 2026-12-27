@@ -2,7 +2,8 @@
 Data and the discount rule live in harga_promo.py. The slides are posted together with GGS Cowok, so they wear the shared
 collab frame from build_libur_collab.py (same header and footer as the promo cover), with the photos veiled to a faint texture.
 When the frame inputs are gone, set HARGA_BASE to a folder of finished slides (1.png .. 7.png, cowok1.png ..) and HARGA_FONTS to the
-Google Fonts variable TTFs: each slide is then lifted from its finished PNG and only the price card is repainted (same card size required)."""
+Google Fonts variable TTFs: each slide is then lifted from its finished PNG and only the price card is repainted (a card of another size wipes the old card area to a flat
+tint, to be re-dressed by build_harga_nataru.py)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -10,6 +11,7 @@ from harga_promo import SLIDES, SLIDES_COWOK, promo_baris, DISKON, DISKON_COWOK,
 
 VEIL = [0, 1, 1.1, 1.2, 2]                           # keep the whole page under the paper veil: prices need a calm background
 BASE, FONTS2 = os.environ.get('HARGA_BASE'), os.environ.get('HARGA_FONTS', '')
+Y0 = int(os.environ.get('HARGA_Y0', 920))               # top of the card area; lower it when the tabs above need two rows
 if BASE:
     from PIL import Image, ImageDraw, ImageFont
     W, H, CX, G = 2160, 2880, 1080, '/tmp/'
@@ -53,13 +55,14 @@ def slide(slides, T, i, disc):                       # disc: section title -> di
     # price card
     wt = lambda r: DESC if len(r) > 2 else 1
     nrows = sum(wt(r) for _, rows in sections for r in rows); nsec = len(sections)
-    cx0, cx1, cy0, avail = 110, 2050, 920, 1520
+    cx0, cx1, cy0 = 110, 2050, Y0; avail = 2440 - Y0
     HH, PADV = 104, 36
     rh = min(112, (avail - 2 * PADV - nsec * HH) / nrows)
     ch = round(2 * PADV + nsec * HH + nrows * rh)
     cy0 += (avail - ch) // 2 if ch < avail - 200 else 0          # short lists sit centred in the free area
-    cy0 = min(cy0, 1010)
-    if BASE: assert img.getpixel((cx0 + 1, cy0 + ch // 2)) == T['line'] and img.getpixel((CX, cy0 + ch - 2)) == T['line'], 'card size changed'
+    cy0 = min(cy0, max(1010, Y0))
+    if BASE and (Y0 != 920 or not img.getpixel((cx0 + 1, cy0 + ch // 2)) == T['line'] or not img.getpixel((CX, cy0 + ch - 2)) == T['line']):
+        ImageDraw.Draw(img).rectangle((0, 880, W, 2465), fill=(236, 206, 214))   # another card size: wipe the old card; build_harga_nataru.py repaints all but the card
     cm = Image.new('L', (W, H), 0); ImageDraw.Draw(cm).rounded_rectangle((cx0, cy0, cx1, cy0 + ch), radius=64, fill=255)
     shadow(img, cm, (0, 18), 34, .22)
     d = ImageDraw.Draw(img); d.rounded_rectangle((cx0, cy0, cx1, cy0 + ch), radius=64, fill=T['card'], outline=T['line'], width=4)

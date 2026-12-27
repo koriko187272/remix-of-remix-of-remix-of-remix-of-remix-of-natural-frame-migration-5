@@ -16,6 +16,14 @@ def test_start_price_in_k():
 def test_price_list_is_complete():
     assert sum(len(rows) for _, secs in SLIDES for _, rows in secs) == 86
 
+def test_beauty_categories_the_owner_wants_apart_have_their_own_slide():
+    tabs = {tab: [t for t, _ in secs] for tab, secs in SLIDES}
+    assert len(SLIDES) == 10
+    assert tabs['Colouring'] == ['Colouring Full Warna · No Bleaching', 'Colouring Full Warna · Bleaching', 'Colouring Highlight']
+    assert tabs['Creambath'] == ['Creambath'] and tabs['Massage'] == ['Massage Service']
+    assert tabs['Bundling'] == ['Bundling Package'] and tabs['Anak'] == ['Khusus Treatment Anak']
+    assert tabs['Face & MeniPedi'] == ['Face Treatment', 'MeniPedi']
+
 def beauty_promo(name):
     for _, secs in SLIDES:
         for title, rows in secs:
