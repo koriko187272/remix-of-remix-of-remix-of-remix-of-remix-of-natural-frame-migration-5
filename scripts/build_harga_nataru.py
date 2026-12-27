@@ -4,7 +4,7 @@ bokeh of the finished Nataru poster (COLLAB_DIR/nataru.png), and the title block
 red/gold category tabs. Env for another promo look (Desember Ceria): ART (finished poster whose side bokeh becomes the background,
 default COLLAB_DIR/nataru.png), JUDUL (transparent one-line title PNG used instead of the lettering cut from ART), PROMO (pill words after
 the brand) and BINGKAI (a paper-frame poster, the collab poster: its header rows replace the input's, so an already
-re-dressed slide can be the input; its footer ribbons are keyed again from the input) and TERANG (how far the bokeh is washed to cream, default .35), NAIK (px the title block moves up, for two rows of tabs). More tabs than fit one row are drawn in two rows. Usage: build_harga_nataru.py <in.png> <out.png> <beauty|cowok> <tab index> <tab,tab,...>"""
+re-dressed slide can be the input; its footer ribbons and Book Now disc are lifted from it through the masks of build_contact_center_collab.py, never keyed from the input) and TERANG (how far the bokeh is washed to cream, default .35), NAIK (px the title block moves up, for two rows of tabs). More tabs than fit one row are drawn in two rows. Usage: build_harga_nataru.py <in.png> <out.png> <beauty|cowok> <tab index> <tab,tab,...>"""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -48,6 +48,13 @@ half = [max(np.where(~dark[y, CX:])[0][0], np.where(~dark[y, CX::-1])[0][0]) for
 foot = Image.new('L', (W, H), 0); foot.paste(Image.fromarray(solid).filter(ImageFilter.MinFilter(3)), (0, FY))
 ImageDraw.Draw(foot).ellipse((CX - r - RING, yc - r - RING, CX + r + RING, yc + r + RING), fill=255)
 foot = np.asarray(foot.filter(ImageFilter.GaussianBlur(1)), np.float32) / 255
+if os.environ.get('BINGKAI'):      # exact footer: the collab poster's own ribbons and disc through the masks they were drawn with, not keyed off the input
+    import tempfile
+    tmp = tempfile.mkdtemp(); os.symlink(os.path.abspath(os.environ['BINGKAI']), tmp + '/collab.png'); ns = {}; env = os.environ.get('COLLAB_DIR')
+    os.environ['COLLAB_DIR'] = tmp + '/'; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_contact_center_collab.py')).read().split('# --- content')[0], ns)
+    if env: os.environ['COLLAB_DIR'] = env
+    foot = np.maximum(np.asarray(ns['both'], np.float32), np.asarray(ns['med'], np.float32)) / 255
+    a = a * (1 - foot[:, :, None]) + fr * foot[:, :, None]
 keep = np.maximum(np.maximum(keep, foot), np.asarray(card, np.float32) / 255)[:, :, None]
 new = Image.fromarray((a * keep + np.asarray(bg, np.float32) * (1 - keep)).astype(np.uint8))
 sh = Image.new('L', (W, H), 0); sh.paste(card.filter(ImageFilter.GaussianBlur(30)).point(lambda v: v * .35), (0, 18))
