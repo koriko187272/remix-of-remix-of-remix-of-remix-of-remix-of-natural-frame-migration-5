@@ -19,6 +19,7 @@ import kolab from "@/assets/ggs-beauty-cowok-libur-kolaborasi.png";
 import cowok from "@/assets/ggs-cowok-libur-latar-foto.png";
 import beforeAfterCowok from "@/assets/ggs-cowok-before-after-potongan.png";
 import beforeAfterTaperFringe from "@/assets/ggs-cowok-before-after-taper-fringe-judul.png";
+import hasilTaper from "@/assets/ggs-cowok-hasil-potongan-taper.png";
 import dokumentasi from "@/assets/ggs-beauty-dokumentasi-lembut.png";
 import majalah1 from "@/assets/ggs-beauty-majalah-lembut-01-nail.png";
 import majalah2 from "@/assets/ggs-beauty-majalah-lembut-02-hair.png";
@@ -233,6 +234,7 @@ const FRAME: Poster[] = [
 ];
 
 const HASIL_COWOK: Poster[] = [
+  { label: "Hasil Potongan Taper", src: hasilTaper, file: "ggs-cowok-hasil-potongan-taper-HD.png", alt: "GGS Barber Hairstudio, hasil potongan Taper: tiga foto pelanggan berkaus abu-abu dengan rambut cokelat kemerahan tersisir ke belakang dan taper rapi, tampak samping kanan besar di kiri, tampak samping kiri dan tampak belakang di kanan, judul huruf balok TAPER; Potong rapi di GGS Barber, @hairstudio.ggs.grt, Book Now, 0813-3335-9200" },
   { label: "Before After Taper x Fringe", src: beforeAfterTaperFringe, file: "ggs-cowok-before-after-taper-fringe-HD.png", alt: "GGS Barber Hairstudio, potongan Taper x Fringe: Before hitam putih, pelanggan berkaus hitam dengan rambut tebal menutupi telinga, After berwarna, poni rata dengan taper rapi di samping; @hairstudio.ggs.grt, Book Now, 0813-3335-9200" },
   { label: "Before After", src: beforeAfterCowok, file: "ggs-cowok-before-after-potongan-HD.png", alt: "GGS Barber Hairstudio, perbedaan potongan Oldschool: Before hitam putih, pelanggan berambut tebal memakai kain cukur, After berwarna, potongan rapi dengan fade di samping, capster berkaus kuning GGS Studio di belakangnya; @hairstudio.ggs.grt, Book Now, 0813-3335-9200" },
 ];
