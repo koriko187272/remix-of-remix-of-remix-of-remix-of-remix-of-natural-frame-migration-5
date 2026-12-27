@@ -1,11 +1,12 @@
 """GGS Beauty x GGS Barber Nataru (Natal & Tahun Baru) promo poster, 2160x2880: 30% off selected treatments,
 14-31 Desember 2026, reservation with full payment only (no walk-ins). Full-bleed photo of a woman and a man in Santa
 hats under the lifted collab header and two-brand footer (build_contact_center_collab.py above its "# --- content" marker).
+Env PCT, DATES and WHAT override the offer words (the Desember Ceria 50% poster reuses this layout with a holiday artwork).
 Run with COLLAB_DIR holding collab.png, fonts/ (plus montserrat.ttf) and foto.png (the generated Santa-hat photo)."""
 import os, sys
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_contact_center_collab.py')).read().split('# --- content')[0])
-DATES = 'NATAL & TAHUN BARU  ·  14 – 31 DES 2026'   # the NATARU lettering itself is AI-drawn in foto.png
-PCT, WHAT, TERMS = '30%', 'Treatment tertentu', ('Wajib reservasi + full payment', 'Tidak bisa dadakan')
+DATES = os.environ.get('DATES', 'NATAL & TAHUN BARU  ·  14 – 31 DES 2026')   # the NATARU lettering itself is AI-drawn in foto.png
+PCT, WHAT, TERMS = os.environ.get('PCT', '30%'), os.environ.get('WHAT', 'Treatment tertentu'), ('Wajib reservasi + full payment', 'Tidak bisa dadakan')
 RED, RED_D = (206, 32, 48), (120, 14, 34)
 from pertajam_foto import tajam
 PHOTO_DY, PHOTO_SCALE = 225, .9                  # art placed so its lettering clears the header and the window clears the plaque
