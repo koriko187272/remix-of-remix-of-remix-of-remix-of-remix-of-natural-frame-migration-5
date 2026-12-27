@@ -38,6 +38,7 @@ import nungguinSalju from "@/assets/ggs-beauty-konten-nungguin-salju-reels.png";
 import nungguinNormal from "@/assets/ggs-beauty-konten-nungguin-normal-reels.png";
 import nailArt4 from "@/assets/ggs-beauty-nail-art-jam-buka-tajam-04.png";
 import hairDuo from "@/assets/ggs-beauty-hair-curly-we-are-open.png";
+import openInstagram from "@/assets/ggs-beauty-we-are-open-gaya-instagram.png";
 import openAtasBawah from "@/assets/ggs-beauty-we-are-open-atas-bawah.png";
 import perkenalkanKuKuku from "@/assets/ggs-beauty-perkenalkan-ku-kuku.png";
 import nailNatal from "@/assets/ggs-beauty-nail-art-natal-we-are-open.png";
@@ -147,6 +148,7 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
+  { label: "We Are Open Gaya Instagram", src: openInstagram, file: "ggs-beauty-we-are-open-gaya-instagram-HD.png", alt: "GGS Beauty We are open bergaya postingan Instagram: foto atas terapis memasang steamer rambut merah muda, pita putih di tengah dengan ikon suka, komentar, kirim dan simpan, tulisan Disukai oleh pelanggan GGS dan lainnya, ggsbeauty.hair.co We are open, setiap hari 09.00 – 21.00, Yuk, booking sekarang, deretan label layanan Hair Cut, Colouring, Highlight, Creambath, Keratin, Smoothing, Nail Art dan Massage yang turun dari foto atas ke foto bawah, foto bawah terapis berhijab hitam, pita footer asli berisi Instagram dan nomor WhatsApp" },
   { label: "We Are Open Foto Atas Bawah", src: openAtasBawah, file: "ggs-beauty-we-are-open-atas-bawah-HD.png", alt: "GGS Beauty We are open: foto atas terapis berblazer merah muda memasang steamer rambut merah muda pada pelanggan dengan logo bulat dan tulisan Beauty, pita tengah bertuliskan We are open, setiap hari 09.00 – 21.00, foto bawah terapis berhijab hitam mencatok rambut pelanggan ber-highlight, pita footer asli berisi Instagram dan nomor WhatsApp" },
   { label: "Feed Hidup Baru Syifa", src: feedSyifa, file: "ggs-beauty-feed-hidup-baru-syifa-HD.png", alt: "Feed 3:4 GGS Beauty: foto penuh rombongan GGS bersama pengantin di pelaminan bertirai merah dan bunga putih, dengan logo Beauty, tulisan Selamat menempuh hidup baru, Syifa, pil Capster GGS Beauty dan pita kontak di bawah" },
   { label: "Story Hidup Baru Syifa", src: storySyifa, file: "ggs-beauty-story-hidup-baru-syifa-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty: foto penuh rombongan GGS bersama pengantin di pelaminan bertirai merah dan bunga putih, dengan logo Beauty, tulisan Selamat menempuh hidup baru, Syifa, pil Capster GGS Beauty dan pita kontak di bawah" },
