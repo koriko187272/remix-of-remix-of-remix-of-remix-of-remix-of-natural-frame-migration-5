@@ -1,7 +1,10 @@
 """Re-dresses the finished Beauty and Barber price slides in the Nataru look, prices untouched (they change later in harga_promo.py).
 Each finished slide (HARGA_NATARU_IN: <name>.png) keeps its logos and wordmark, price card and the footer ribbons (no paper band, fade or shadow band: the bokeh runs edge to edge, top to bottom); the space around the card becomes the soft
 bokeh of the finished Nataru poster (COLLAB_DIR/nataru.png), and the title block becomes the AI-drawn NATARU lettering, a red date pill and
-red/gold category tabs. Usage: build_harga_nataru.py <in.png> <out.png> <beauty|cowok> <tab index> <tab,tab,...>"""
+red/gold category tabs. Env for another promo look (Desember Ceria): ART (finished poster whose side bokeh becomes the background,
+default COLLAB_DIR/nataru.png), JUDUL (transparent one-line title PNG used instead of the lettering cut from ART), PROMO (pill words after
+the brand) and BINGKAI (a paper-frame poster, the collab poster: its header rows replace the input's, so an already
+re-dressed slide can be the input; its footer ribbons are keyed again from the input) and TERANG (how far the bokeh is washed to cream, default .35). Usage: build_harga_nataru.py <in.png> <out.png> <beauty|cowok> <tab index> <tab,tab,...>"""
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -14,19 +17,21 @@ HDR = 495                                                        # rows of the h
 LOGO = (310, 317, 156)                                           # Beauty logo disc in the lifted header: centre x, y and radius
 RING = 12                                                        # width of the cream ring around the Book Now disc
 src, out, brand, cur, tabs = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5].split(',')
-PILL = ('HARGA BEAUTY' if brand == 'beauty' else 'HARGA BARBER') + '  ·  PROMO NATARU 14 – 31 DES 2026'
+PILL = ('HARGA BEAUTY' if brand == 'beauty' else 'HARGA BARBER') + '  ·  ' + os.environ.get('PROMO', 'PROMO NATARU 14 – 31 DES 2026')
 def M(s, w):
     f = ImageFont.truetype(FONTS + 'montserrat.ttf', s); f.set_variation_by_axes([w]); return f
 
 img = Image.open(src).convert('RGB'); a = A0 = np.asarray(img).astype(int)
+if os.environ.get('BINGKAI'):
+    fr = np.asarray(Image.open(os.environ['BINGKAI']).convert('RGB')).astype(int); a = A0 = a.copy(); a[:HDR] = fr[:HDR]
 # the price card: near-white rows of column 300 below the tabs, full width 110..2050, rounded corners
 ys = [y for y in range(890, 2500) if (A0[y, 300] >= 245).all()]; cy0, cy1 = ys[0] - 10, ys[-1] + 10
 card = Image.new('L', (W, H), 0); ImageDraw.Draw(card).rounded_rectangle((100, cy0, 2060, cy1), radius=70, fill=255)
 
-art = Image.open(DIR + 'nataru.png').convert('RGB')             # the finished Nataru poster: its bokeh edges and lettering
+art = Image.open(os.environ.get('ART', DIR + 'nataru.png')).convert('RGB')             # the finished Nataru poster: its bokeh edges and lettering
 side = art.crop((0, 1150, 130, 2050)); bg = Image.new('RGB', (W, H)); bg.paste(side.resize((W // 2, H)), (0, 0)); bg.paste(side.transpose(Image.FLIP_LEFT_RIGHT).resize((W // 2, H)), (W // 2, 0))
 bg = bg.filter(ImageFilter.GaussianBlur(60))
-bg = Image.blend(bg, Image.new('RGB', (W, H), (252, 238, 236)), .35)
+bg = Image.blend(bg, Image.new('RGB', (W, H), (252, 238, 236)), float(os.environ.get('TERANG', .35)))
 keep = np.zeros((H, W), np.float32)
 # header: no paper band and no fade, the bokeh runs to the top edge; logos and wordmark are matted off the flat header paper
 # (column 20 is paper in every row): pixels that differ from the paper stay, the rest becomes bokeh times the paper's own shading
@@ -50,10 +55,15 @@ sh = Image.fromarray((np.asarray(sh, np.float32) * (1 - np.asarray(card, np.floa
 new.paste(Image.new('RGB', (W, H), (90, 20, 35)), (0, 0), sh); d = ImageDraw.Draw(new)
 
 # NATARU lettering cut from the artwork (with its baubles and holly), feathered into the bokeh
-lt = art.crop((140, 495, 2020, 1010)); th = 226 if cy0 > 900 else 208; lw = round(lt.width * th / lt.height); lt = tajam(lt.resize((lw, th), Image.LANCZOS), 1.2, 50)
-LY = 472 if cy0 > 900 else 470                                   # below the poster's own header logos, which the crop leaves out
-fm = Image.new('L', lt.size, 0); ImageDraw.Draw(fm).rounded_rectangle((30, 20, lw - 30, th - 20), radius=60, fill=255)
-new.paste(lt, (CX - lw // 2, LY), fm.filter(ImageFilter.GaussianBlur(22))); d = ImageDraw.Draw(new)
+th = 226 if cy0 > 900 else 208; LY = 472 if cy0 > 900 else 470   # below the poster's own header logos, which the crop leaves out
+if os.environ.get('JUDUL'):                                      # a ready transparent title: no feathered box around it
+    lt = Image.open(os.environ['JUDUL']).convert('RGBA'); lw = round(lt.width * th / lt.height); lt = lt.resize((lw, th), Image.LANCZOS)
+    new.paste(lt, (CX - lw // 2, LY), lt)
+else:
+    lt = art.crop((140, 495, 2020, 1010)); lw = round(lt.width * th / lt.height); lt = tajam(lt.resize((lw, th), Image.LANCZOS), 1.2, 50)
+    fm = Image.new('L', lt.size, 0); ImageDraw.Draw(fm).rounded_rectangle((30, 20, lw - 30, th - 20), radius=60, fill=255)
+    new.paste(lt, (CX - lw // 2, LY), fm.filter(ImageFilter.GaussianBlur(22)))
+d = ImageDraw.Draw(new)
 pf = M(38, 800); pw = d.textlength(PILL, font=pf); py = LY + th + 6
 d.rounded_rectangle((CX - pw / 2 - 48, py, CX + pw / 2 + 48, py + 64), radius=32, fill=RED_D, outline=GL, width=3)
 d.text((CX, py + 32), PILL, font=pf, fill=(255, 255, 255), anchor='mm')

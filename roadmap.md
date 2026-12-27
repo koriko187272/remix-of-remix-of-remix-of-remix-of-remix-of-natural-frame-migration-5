@@ -229,5 +229,6 @@
 - [x] Judul TAPER (1 baris) kombinasi putih dan kuning seperti judul 2 baris (TA putih, PER kuning)
 - [x] Poster promo Nataru diganti "Diskon Desember Ceria 50%", hanya Senin 28 Desember 2026
 - [x] Desain Desember Ceria bertema liburan, bukan Natal (tanpa topi Santa)
-- [ ] Daftar harga Beauty dan Cowok: diskon 30% diganti 50% (yang tidak ikut promo tetap harga normal); menunggu jawaban pemilik: kuku asli polos, kuku asli kaki dan nail art anak tetap 35.000 atau jadi 25.000
+- [x] Daftar harga Beauty dan Cowok: diskon 30% diganti 50% (yang tidak ikut promo tetap harga normal; kuku asli polos, kuku asli kaki dan nail art anak tetap 35.000)
+- [x] Slide Harga Beauty dan Cowok memakai tampilan Desember Ceria (judul balon satu baris, latar liburan, Senin 28 Des 2026)
 - [x] Poster Desember Ceria tanpa pita kertas hiasan di sekitar judul (pita kontak bawah tetap)

@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import harga1 from "@/assets/ggs-harga-nataru-beauty-30-1-nail-rata.png";
-import harga2 from "@/assets/ggs-harga-nataru-beauty-30-2-hair-rata.png";
-import harga3 from "@/assets/ggs-harga-nataru-beauty-30-3-colour-rata.png";
-import harga4 from "@/assets/ggs-harga-nataru-beauty-30-4-treatment-rata.png";
-import harga5 from "@/assets/ggs-harga-nataru-beauty-30-5-massage-rata.png";
-import harga6 from "@/assets/ggs-harga-nataru-beauty-30-6-body-rata.png";
-import harga7 from "@/assets/ggs-harga-nataru-beauty-30-7-paket-anak-rata.png";
-import hargaCowok1 from "@/assets/ggs-harga-nataru-cowok-30-1-hair-cut-addition-rata.png";
-import hargaCowok2 from "@/assets/ggs-harga-nataru-cowok-30-2-styling-paket-rata.png";
+import harga1 from "@/assets/ggs-harga-desember-ceria-beauty-50-1-nail.png";
+import harga2 from "@/assets/ggs-harga-desember-ceria-beauty-50-2-hair.png";
+import harga3 from "@/assets/ggs-harga-desember-ceria-beauty-50-3-colour.png";
+import harga4 from "@/assets/ggs-harga-desember-ceria-beauty-50-4-treatment.png";
+import harga5 from "@/assets/ggs-harga-desember-ceria-beauty-50-5-massage.png";
+import harga6 from "@/assets/ggs-harga-desember-ceria-beauty-50-6-body.png";
+import harga7 from "@/assets/ggs-harga-desember-ceria-beauty-50-7-paket-anak.png";
+import hargaCowok1 from "@/assets/ggs-harga-desember-ceria-cowok-50-1-hair-cut-addition.png";
+import hargaCowok2 from "@/assets/ggs-harga-desember-ceria-cowok-50-2-styling-paket.png";
 import beauty from "@/assets/ggs-feed-81-libur-tengah.png";
 import beautyBaru from "@/assets/ggs-beauty-libur-footer-polos.png";
 import promo from "@/assets/ggs-promo-desember-ceria-50.png";
@@ -127,18 +127,18 @@ const PROMO: Poster[] = [
 ];
 
 const HARGA_BEAUTY: Poster[] = [
-  { label: "Nail", src: harga1, file: "ggs-beauty-harga-promo-1-nail-HD.png", alt: "GGS Beauty harga promo Nataru 14 – 31 Desember 2026, Nail: harga normal dicoret dan harga diskon 30%, kuku asli polos dan kuku asli kaki 35.000, motif dan aksesoris tidak diskon" },
-  { label: "Hair", src: harga2, file: "ggs-beauty-harga-promo-2-hair-HD.png", alt: "GGS Beauty harga promo Nataru 14 – 31 Desember 2026, Hair: Haircuts & Styling harga normal, tidak termasuk promo" },
-  { label: "Colour", src: harga3, file: "ggs-beauty-harga-promo-3-colour-HD.png", alt: "GGS Beauty harga promo Nataru 14 – 31 Desember 2026, Colour: harga normal dicoret dan harga diskon 30%" },
-  { label: "Treatment", src: harga4, file: "ggs-beauty-harga-promo-4-treatment-HD.png", alt: "GGS Beauty harga promo Nataru 14 – 31 Desember 2026, Treatment: harga normal dicoret dan harga diskon 30%" },
-  { label: "Massage", src: harga5, file: "ggs-beauty-harga-promo-5-massage-HD.png", alt: "GGS Beauty harga promo Nataru 14 – 31 Desember 2026, Massage: harga normal dicoret dan harga diskon 30%" },
-  { label: "Body", src: harga6, file: "ggs-beauty-harga-promo-6-body-HD.png", alt: "GGS Beauty harga promo Nataru 14 – 31 Desember 2026, Body: harga normal dicoret dan harga diskon 30%" },
-  { label: "Paket & Anak", src: harga7, file: "ggs-beauty-harga-promo-7-paket-anak-HD.png", alt: "GGS Beauty harga promo Nataru 14 – 31 Desember 2026, Paket & Anak: Bundling Package harga normal (tidak termasuk promo), treatment anak diskon 30% kecuali potong rambut" },
+  { label: "Nail", src: harga1, file: "ggs-beauty-harga-promo-1-nail-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Nail: harga normal dicoret dan harga diskon 50%, kuku asli polos dan kuku asli kaki 35.000, motif dan aksesoris tidak diskon" },
+  { label: "Hair", src: harga2, file: "ggs-beauty-harga-promo-2-hair-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Hair: Haircuts & Styling harga normal, tidak termasuk promo" },
+  { label: "Colour", src: harga3, file: "ggs-beauty-harga-promo-3-colour-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Colour: harga normal dicoret dan harga diskon 50%" },
+  { label: "Treatment", src: harga4, file: "ggs-beauty-harga-promo-4-treatment-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Treatment: harga normal dicoret dan harga diskon 50%" },
+  { label: "Massage", src: harga5, file: "ggs-beauty-harga-promo-5-massage-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Massage: harga normal dicoret dan harga diskon 50%" },
+  { label: "Body", src: harga6, file: "ggs-beauty-harga-promo-6-body-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Body: harga normal dicoret dan harga diskon 50%" },
+  { label: "Paket & Anak", src: harga7, file: "ggs-beauty-harga-promo-7-paket-anak-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Paket & Anak: Bundling Package harga normal (tidak termasuk promo), treatment anak diskon 50% kecuali potong rambut" },
 ];
 
 const HARGA_COWOK: Poster[] = [
-  { label: "Hair Cut & Addition", src: hargaCowok1, file: "ggs-cowok-harga-promo-1-hair-cut-addition-HD.png", alt: "GGS Barber harga promo Nataru 14 – 31 Desember 2026, Hair Cut dan Addition harga normal, tidak termasuk promo" },
-  { label: "Styling & Paket", src: hargaCowok2, file: "ggs-cowok-harga-promo-2-styling-paket-HD.png", alt: "GGS Barber harga promo Nataru 14 – 31 Desember 2026, Hair Styling diskon 30% dengan harga normal dicoret, Paket Ekonomis harga normal, tidak termasuk promo" },
+  { label: "Hair Cut & Addition", src: hargaCowok1, file: "ggs-cowok-harga-promo-1-hair-cut-addition-HD.png", alt: "GGS Barber harga promo Desember Ceria, hanya Senin 28 Desember 2026, Hair Cut dan Addition harga normal, tidak termasuk promo" },
+  { label: "Styling & Paket", src: hargaCowok2, file: "ggs-cowok-harga-promo-2-styling-paket-HD.png", alt: "GGS Barber harga promo Desember Ceria, hanya Senin 28 Desember 2026, Hair Styling diskon 50% dengan harga normal dicoret, Paket Ekonomis harga normal, tidak termasuk promo" },
 ];
 
 const LIBUR: Poster[] = [
