@@ -3,7 +3,7 @@ runs to the top edge under the Beauty logo and keylined wordmark, a plain paper 
 carries the title and the opening-hours pill, and the second photo fills the rest behind the scalloped
 contact footer. Photos are already passed through scripts/beauty_light.py and scripts/perbesar_foto.py.
 Environment as build_hair_duo_beauty.py (BEAUTY_BASE, NAIL_LOGO_FROM, NAIL_FONTS); CENTER_TOP and
-CENTER_BOTTOM set each photo's vertical crop centering (0-1).
+CENTER_BOTTOM set each photo's vertical crop centering (0-1) and BAND_Y the top of the paper band.
 Usage: build_open_atas_bawah_beauty.py OUT.png TOP.png BOTTOM.png"""
 import os, sys
 OUTPUT, SHOTS = sys.argv[1], sys.argv[2:4]
@@ -13,7 +13,7 @@ from pertajam_foto import tajam
 
 TITLE, HOURS_TEXT = 'We are open', 'Setiap hari  09.00 \u2013 21.00'
 GOLD = (177, 137, 91)
-BAND_Y0, BAND_Y1 = 1200, 1560            # the paper band between the two photos
+BAND_Y0 = int(os.environ.get('BAND_Y', 1420)); BAND_Y1 = BAND_Y0 + 360   # the paper band between the two photos
 CENTER = (float(os.environ.get('CENTER_TOP', .5)), float(os.environ.get('CENTER_BOTTOM', .5)))
 
 img = Image.new('RGB', (W, H), PAPER)
