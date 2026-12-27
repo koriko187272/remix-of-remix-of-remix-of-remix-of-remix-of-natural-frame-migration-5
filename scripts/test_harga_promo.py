@@ -1,5 +1,5 @@
 """Run: python3 scripts/test_harga_promo.py  — GGS Cowok Desember Ceria promo: 50% off Hair Styling only. GGS Beauty Desember Ceria promo: 50% off with the owner's exceptions."""
-from harga_promo import harga_promo, promo_baris, SLIDES, SLIDES_COWOK, DISKON_COWOK, DISKON_PROMO_COWOK, DISKON_BEAUTY, DISKON_PROMO_BEAUTY
+from harga_promo import naik, SLIDES_DASAR, harga_promo, promo_baris, SLIDES, SLIDES_COWOK, DISKON_COWOK, DISKON_PROMO_COWOK, DISKON_BEAUTY, DISKON_PROMO_BEAUTY
 
 def test_single_price_is_halved():
     assert harga_promo('50.000') == '25.000'
@@ -12,6 +12,7 @@ def test_range_halves_both_ends():
 
 def test_start_price_in_k():
     assert harga_promo('Start 100K') == 'Start 50K'
+    assert harga_promo('Start 105K') == 'Start 52.500'
 
 def test_price_list_is_complete():
     assert sum(len(rows) for _, secs in SLIDES for _, rows in secs) == 86
@@ -49,15 +50,15 @@ def test_beauty_motif_and_accessories_have_no_discount():
 
 def test_beauty_promo_is_50_percent_off():
     assert beauty_promo('Kuku asli cat eye') == ('100.000', '50.000')
-    assert beauty_promo('Treatment rambut bercabang') == ('100.000', '50.000')
-    assert beauty_promo('Masker ketombe') == ('150.000', '75.000')
-    assert beauty_promo('Treatment kutu dewasa + catok') == ('200.000', '100.000')
+    assert beauty_promo('Treatment rambut bercabang') == ('105.000', '52.500')
+    assert beauty_promo('Masker ketombe') == ('155.000', '77.500')
+    assert beauty_promo('Treatment kutu dewasa + catok') == ('205.000', '102.500')
 
 def test_beauty_hair_is_20_percent_off():
     rows = [r for _, secs in SLIDES for t, rs in secs if t == 'Haircuts & Styling' for r in rs]
     assert len(rows) == 15 and all(promo_baris(r[0], r[1], DISKON_BEAUTY['Haircuts & Styling'], 'Haircuts & Styling') == harga_promo(r[1], .2) for r in rows)
-    assert beauty_promo('Cuci rambut') == ('25.000', '20.000') and beauty_promo('Cuci curly') == ('55.000', '44.000')
-    assert beauty_promo('Potong cuci curly') == ('90.000', '72.000') and beauty_promo('Potong rambut') == ('50.000', '40.000')
+    assert beauty_promo('Cuci rambut') == ('30.000', '24.000') and beauty_promo('Cuci curly') == ('60.000', '48.000')
+    assert beauty_promo('Potong cuci curly') == ('95.000', '76.000') and beauty_promo('Potong rambut') == ('55.000', '44.000')
 
 def cowok_promo(name):
     for _, secs in SLIDES_COWOK:
@@ -78,14 +79,21 @@ def test_cowok_hair_styling_is_50_percent_off():
 
 def test_beauty_children_haircut_is_not_in_the_promo_but_other_children_treatments_are():
     kids = dict((r[0], promo_baris(r[0], r[1], DISKON_BEAUTY.get(t, DISKON_PROMO_BEAUTY), t)) for _, secs in SLIDES for t, rs in secs if t == 'Khusus Treatment Anak' for r in rs)
-    assert kids['Potong rambut'] is None and kids['Creambath'] == '40.000'
+    assert kids['Potong rambut'] is None and kids['Creambath'] == '42.500'
 
 def test_beauty_children_nail_art_and_lice_match_the_main_list():
     assert beauty_promo('Nail art') == ('50.000', '35.000')
-    assert beauty_promo('Treatment kutu (1-5 tahun)') == beauty_promo('Treatment kutu anak (1-5 th) + catok') == ('175.000', '87.500')
+    assert beauty_promo('Treatment kutu (1-5 tahun)') == beauty_promo('Treatment kutu anak (1-5 th) + catok') == ('180.000', '90.000')
 
 def test_cowok_price_list_is_complete():
     assert sum(len(rows) for _, secs in SLIDES_COWOK for _, rows in secs) == 21
+
+def test_beauty_normal_prices_go_up_5000_except_nail_art():
+    assert naik('50.000 - 100.000') == '55.000 - 105.000' and naik('Start 100K') == 'Start 105K' and naik('650.000 - 1.000.000') == '655.000 - 1.005.000'
+    assert SLIDES[0] == SLIDES_DASAR[0]                                   # the Nail slide is untouched
+    assert beauty_promo('Nail art')[0] == '50.000'                        # children's nail art too
+    assert beauty_promo('Cuci blow')[0] == '55.000' and beauty_promo('Full body massage 60 menit')[0] == '95.000' and beauty_promo('Ratus')[0] == '55.000'
+    assert cowok_promo('Perming') == '125.000'                            # Barber prices do not move
 
 if __name__ == '__main__':
     for n, f in list(globals().items()):

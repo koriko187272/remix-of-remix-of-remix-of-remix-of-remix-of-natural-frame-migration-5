@@ -22,7 +22,8 @@ def harga_promo(normal, diskon=DISKON):
     def half(m):
         t = m.group(0)
         if m.group(2):                                   # "100K"
-            return f'{round(int(m.group(1)) * (1 - diskon))}K'
+            v = round(int(m.group(1)) * 1000 * (1 - diskon))        # a half thousand cannot be written in K: 'Start 105K' -> 'Start 52.500'
+            return rupiah(v) if v % 1000 else f'{v // 1000}K'
         return rupiah(round(int(t.replace('.', '')) * (1 - diskon)))
     return re.sub(r'(\d[\d.]*)(K)?', half, normal)
 
@@ -33,7 +34,7 @@ def promo_baris(name, normal, diskon=DISKON, seksi=None):
 
 # (tab label, [(section title, [(treatment, normal price)])]). One slide per tab: the owner wants Colouring, Creambath, Massage, Bundling and Anak
 # each on a slide of its own, never sharing one.
-SLIDES = [
+SLIDES_DASAR = [
     ('Nail', [('Nail Art & Design', [
         ('Press On Nail', '50.000 - 100.000'), ('Kuku asli polos/glitter', '50.000'),
         ('Kuku asli cat eye', '100.000'), ('Kuku asli full cat eye + chrome', '150.000'), ('Fake nail', '100.000'),
@@ -77,6 +78,16 @@ SLIDES = [
     ('Anak', [('Khusus Treatment Anak', [
         ('Potong rambut', '70.000'), ('Nail art', '50.000'), ('Creambath', '80.000'), ('Treatment kutu (1-5 tahun)', '175.000')])]),
 ]
+
+KENAIKAN = 5000                                              # GGS Beauty: every normal price goes up by this (owner, 27 Dec 2026), both ends of a range
+TANPA_KENAIKAN = {'Nail Art & Design'}                       # sections that keep the price-list prices: nail art
+TANPA_KENAIKAN_BARIS = {'Nail art'}                          # rows that keep them too: the children's nail art
+
+def naik(normal, n=KENAIKAN):
+    """'50.000 - 100.000' -> '55.000 - 105.000', 'Start 100K' -> 'Start 105K'."""
+    return re.sub(r'(\d[\d.]*)(K)?', lambda m: f'{int(m.group(1)) + n // 1000}K' if m.group(2) else rupiah(int(m.group(1).replace('.', '')) + n), normal)
+
+SLIDES = [(tab, [(t, [r if t in TANPA_KENAIKAN or r[0] in TANPA_KENAIKAN_BARIS else (r[0], naik(r[1])) + tuple(r[2:]) for r in rows]) for t, rows in secs]) for tab, secs in SLIDES_DASAR]
 
 # GGS Cowok (Barber Hairstudio). Rows may carry a third item: what the package includes, drawn on a second line.
 SLIDES_COWOK = [
