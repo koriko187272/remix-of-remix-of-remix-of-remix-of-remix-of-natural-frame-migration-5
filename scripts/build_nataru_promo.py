@@ -1,7 +1,7 @@
 """GGS Beauty x GGS Barber Nataru (Natal & Tahun Baru) promo poster, 2160x2880: 30% off selected treatments,
 14-31 Desember 2026, reservation with full payment only (no walk-ins). Full-bleed photo of a woman and a man in Santa
 hats under the lifted collab header and two-brand footer (build_contact_center_collab.py above its "# --- content" marker).
-Env PCT, DATES and WHAT override the offer words (the Desember Ceria 50% poster reuses this layout with a holiday artwork).
+Env PCT, DATES, WHAT, PHOTO_DY, PHOTO_SCALE, PLAK_Y (plaque top) and PITA=0 (no footer ribbons) override the offer words and the layout (the Desember Ceria 50% poster reuses this layout with a holiday artwork).
 Run with COLLAB_DIR holding collab.png, fonts/ (plus montserrat.ttf) and foto.png (the generated Santa-hat photo)."""
 import os, sys
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_contact_center_collab.py')).read().split('# --- content')[0])
@@ -9,7 +9,7 @@ DATES = os.environ.get('DATES', 'NATAL & TAHUN BARU  ·  14 – 31 DES 2026')   
 PCT, WHAT, TERMS = os.environ.get('PCT', '30%'), os.environ.get('WHAT', 'Treatment tertentu'), ('Wajib reservasi + full payment', 'Tidak bisa dadakan')
 RED, RED_D = (206, 32, 48), (120, 14, 34)
 from pertajam_foto import tajam
-PHOTO_DY, PHOTO_SCALE = 225, .9                  # art placed so its lettering clears the header and the window clears the plaque
+PHOTO_DY, PHOTO_SCALE = int(os.environ.get('PHOTO_DY', 225)), float(os.environ.get('PHOTO_SCALE', .9))                  # art placed so its lettering clears the header and the window clears the plaque
 def M(s, w):
     f = ImageFont.truetype(FONTS + 'montserrat.ttf', s); f.set_variation_by_axes([w]); return f
 
@@ -22,11 +22,13 @@ fm = Image.new('L', art.size, 0); ImageDraw.Draw(fm).rectangle((60, 60, art.widt
 scene = bg.copy(); scene.paste(art, ((W - pw_) // 2, PHOTO_DY), fm.filter(ImageFilter.GaussianBlur(40)))
 mix = np.clip((np.arange(H, dtype=np.float32) - 430) / 150, 0, 1)[:, None, None]      # header rows melt into the art
 img = Image.fromarray((np.asarray(base, np.float32) * (1 - mix) + np.asarray(scene, np.float32) * mix).astype(np.uint8))
-shadow(img, both, (0, -10), 30, .4); shadow(img, med, (0, 12), 22, .45)
-img.paste(base, (0, 0), Image.fromarray(np.maximum(np.asarray(both), np.asarray(med))))
+PITA = os.environ.get('PITA', '1') != '0'          # PITA=0: no two-brand footer ribbons, the art runs to the bottom edge
+if PITA:
+    shadow(img, both, (0, -10), 30, .4); shadow(img, med, (0, 12), 22, .45)
+    img.paste(base, (0, 0), Image.fromarray(np.maximum(np.asarray(both), np.asarray(med))))
 
 # --- offer plaque across the bottom: the discount on the left, what and how on the right
-px0, py0, px1, py1 = 110, 2160, 2050, 2456
+py0 = int(os.environ.get('PLAK_Y', 2160)); px0, px1, py1 = 110, 2050, py0 + 296
 pl = Image.new('L', (W, H), 0); ImageDraw.Draw(pl).rounded_rectangle((px0, py0, px1, py1), radius=80, fill=255)
 shadow(img, pl, (0, 22), 38, .45)
 ring = Image.new('L', (W, H), 0); ImageDraw.Draw(ring).rounded_rectangle((px0, py0, px1, py1), radius=80, outline=255, width=8)
