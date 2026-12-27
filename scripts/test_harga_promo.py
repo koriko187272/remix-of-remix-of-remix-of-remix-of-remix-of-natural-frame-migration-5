@@ -39,7 +39,7 @@ def test_beauty_bundling_is_not_in_the_promo():
                 assert len(rows) == 8 and all(promo_baris(r[0], r[1], DISKON_BEAUTY.get(title, DISKON_PROMO_BEAUTY)) is None for r in rows)
 
 def test_beauty_plain_nails_are_35000():
-    assert beauty_promo('Kuku asli polos') == ('50.000', '35.000')
+    assert beauty_promo('Kuku asli polos · cat biasa') == ('50.000', '35.000')
     assert beauty_promo('Kuku asli kaki') == ('50.000', '35.000')
 
 def test_beauty_plain_nail_prices_the_owner_set_on_27_dec():
