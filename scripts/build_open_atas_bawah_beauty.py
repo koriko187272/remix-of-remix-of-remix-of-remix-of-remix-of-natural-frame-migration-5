@@ -7,6 +7,8 @@ CENTER_BOTTOM set each photo's vertical crop centering (0-1) and BAND_Y the top 
 GAYA=ig (with BAND_H around 450) draws the band as an Instagram post bar instead (action icons, liked-by line,
 caption with the hours) and lets a column of service tags (LAYANAN, split by |) spill from the top photo across
 the band into the bottom photo at TAG_X; no shadows, tags carry a thin outline.
+BAND_X0/BAND_X1 narrow the band to a card so the top photo (then TOP_H tall, usually down to the band's bottom
+edge) stays visible beside it; FLIP_TOP=1 mirrors the top photo. A narrow GAYA=ig bar wraps its caption to three lines.
 Usage: build_open_atas_bawah_beauty.py OUT.png TOP.png BOTTOM.png"""
 import os, sys
 OUTPUT, SHOTS = sys.argv[1], sys.argv[2:4]
@@ -17,15 +19,21 @@ from pertajam_foto import tajam
 TITLE, HOURS_TEXT = 'We are open', 'Setiap hari  09.00 \u2013 21.00'
 GOLD = (177, 137, 91)
 BAND_Y0 = int(os.environ.get('BAND_Y', 1420)); BAND_Y1 = BAND_Y0 + int(os.environ.get('BAND_H', 360))   # the paper band between the two photos
+BX0, BX1 = int(os.environ.get('BAND_X0', 0)), int(os.environ.get('BAND_X1', W))      # the band's horizontal extent
+TOP_H = int(os.environ.get('TOP_H', BAND_Y0))
 CENTER = (float(os.environ.get('CENTER_TOP', .5)), float(os.environ.get('CENTER_BOTTOM', .5)))
 
 img = Image.new('RGB', (W, H), PAPER)
-for shot, cy, (y0, y1) in zip(SHOTS, CENTER, ((0, BAND_Y0), (BAND_Y1, H))):
+for shot, cy, (y0, y1) in zip(SHOTS, CENTER, ((0, TOP_H), (BAND_Y1, H))):
     photo = ImageOps.fit(Image.open(shot).convert('RGB'), (W, y1 - y0), method=Image.Resampling.LANCZOS, centering=(.5, cy))
+    if y0 == 0 and os.environ.get('FLIP_TOP'): photo = ImageOps.mirror(photo)
     img.paste(tajam(photo, 1.2, 50, 2), (0, y0))
-def band_paper(d):
-    d.rectangle((0, BAND_Y0, W, BAND_Y1), fill=PAPER)
-    d.rectangle((0, BAND_Y0, W, BAND_Y0 + 7), fill=GOLD); d.rectangle((0, BAND_Y1 - 8, W, BAND_Y1 - 1), fill=GOLD)
+def band_paper(d, W=W):
+    d.rectangle((BX0, BAND_Y0, BX1, BAND_Y1), fill=PAPER)
+    d.rectangle((BX0, BAND_Y0, BX1, BAND_Y0 + 7), fill=GOLD); d.rectangle((BX0, BAND_Y1 - 8, BX1, BAND_Y1 - 1), fill=GOLD)
+    if BX0 > 0: d.rectangle((BX0, BAND_Y0, BX0 + 7, BAND_Y1 - 1), fill=GOLD)
+    if BX1 < W: d.rectangle((BX1 - 8, BAND_Y0, BX1 - 1, BAND_Y1 - 1), fill=GOLD)
+    W = BX0 + BX1                                     # centre the text on the card
     f1 = ImageFont.truetype(FONTS + 'PlayfairDisplay-Italic.ttf', 176); f1.set_variation_by_axes([700])
     f2 = ImageFont.truetype(FONTS + 'Nunito.ttf', 64); f2.set_variation_by_axes([800])
     d.text((W // 2, BAND_Y0 + 122), TITLE, font=f1, fill=INK, anchor='mm')
@@ -36,26 +44,33 @@ def band_paper(d):
 def band_ig(img):
     import random
     S, DARK, RED = 3, (38, 38, 38), (237, 43, 86)
-    hi = Image.new('RGBA', (W * S, (BAND_Y1 - BAND_Y0) * S), (252, 252, 252, 255)); d = ImageDraw.Draw(hi)
+    BW = BX1 - BX0; X = BX0 - (0 if BX0 == 0 else 30)   # X: left offset of the bar's content
+    hi = Image.new('RGBA', (BW * S, (BAND_Y1 - BAND_Y0) * S), (252, 252, 252, 255)); d = ImageDraw.Draw(hi)
     P = lambda *v: tuple(round(x * S) for x in v)
+    X0 = X - BX0; P0 = P; P = lambda *v: tuple(a + (X0 * S if i % 2 == 0 else 0) for i, a in enumerate(P0(*v)))
     # heart, comment bubble, paper plane, bookmark
     d.ellipse(P(110, 62, 176, 128), fill=RED); d.ellipse(P(164, 62, 230, 128), fill=RED); d.polygon(P(113, 110, 227, 110, 170, 172), fill=RED)
     d.ellipse(P(300, 62, 406, 162), outline=DARK, width=9 * S); d.polygon(P(380, 140, 412, 172, 366, 158), fill=DARK)
     d.line(P(480, 68, 600, 68, 534, 170, 516, 112, 480, 68), fill=DARK, width=9 * S, joint='curve'); d.line(P(516, 112, 600, 68), fill=DARK, width=9 * S)
-    bx = int(os.environ.get('BOOKMARK_X', 1490))
+    bx = int(os.environ.get('BOOKMARK_X', 1490)) - X
     d.line(P(bx, 62, bx + 78, 62, bx + 78, 170, bx + 39, 134, bx, 170, bx, 62), fill=DARK, width=9 * S, joint='curve')
-    band = hi.resize((W, BAND_Y1 - BAND_Y0), Image.LANCZOS).convert('RGB'); img.paste(band, (0, BAND_Y0))
-    av = logo.resize((92, round(92 * logo.height / logo.width)), Image.LANCZOS); img.paste(av, (110, BAND_Y0 + 214), av)
+    band = hi.resize((BW, BAND_Y1 - BAND_Y0), Image.LANCZOS).convert('RGB'); img.paste(band, (BX0, BAND_Y0))
+    av = logo.resize((92, round(92 * logo.height / logo.width)), Image.LANCZOS); img.paste(av, (X + 110, BAND_Y0 + 214), av)
     d = ImageDraw.Draw(img)
     def font(w, size):
         f = ImageFont.truetype(FONTS + 'Nunito.ttf', size); f.set_variation_by_axes([w]); return f
     def baris(y, parts, size):
-        x = parts[0][3] if len(parts[0]) > 3 else 110
+        x = X + (parts[0][3] if len(parts[0]) > 3 else 110)
         for t, w, c in [p[:3] for p in parts]:
             f = font(w, size); d.text((x, y), t, font=f, fill=c, anchor='ls'); x += d.textlength(t, font=f)
-    baris(BAND_Y0 + 276, [('Disukai oleh ', 500, DARK, 226), ('pelanggan GGS', 900, DARK), (' dan lainnya', 500, DARK)], 50)
-    baris(BAND_Y0 + 366, [('ggsbeauty.hair.co ', 900, DARK), (TITLE + ', setiap hari', 600, DARK)], 62)
-    baris(BAND_Y0 + 432, [(HOURS_TEXT.split('  ')[-1], 1000, INK), ('  Yuk, booking sekarang.', 600, DARK)], 62)
+    baris(BAND_Y0 + 274, [('Disukai ' if BW < 1700 else 'Disukai oleh ', 500, DARK, 226), ('pelanggan GGS', 900, DARK), (' dan lainnya', 500, DARK)], 44 if BW < 1700 else 50)
+    if BW < 1700:                                     # narrow bar: smaller caption on three lines
+        baris(BAND_Y0 + 362, [('ggsbeauty.hair.co ', 900, DARK), (TITLE + ',', 600, DARK)], 54)
+        baris(BAND_Y0 + 426, [('setiap hari ', 600, DARK), (HOURS_TEXT.split('  ')[-1], 1000, INK)], 54)
+        baris(BAND_Y0 + 490, [('Yuk, booking sekarang.', 600, DARK)], 54)
+    else:
+        baris(BAND_Y0 + 366, [('ggsbeauty.hair.co ', 900, DARK), (TITLE + ', setiap hari', 600, DARK)], 62)
+        baris(BAND_Y0 + 432, [(HOURS_TEXT.split('  ')[-1], 1000, INK), ('  Yuk, booking sekarang.', 600, DARK)], 62)
     # service tags spilling across the band
     rnd = random.Random(7); tags = os.environ.get('LAYANAN', 'Hair Cut|Colouring|Highlight|Creambath|Keratin|Smoothing|Nail Art|Massage').split('|')
     tx, ty, step = int(os.environ.get('TAG_X', 1900)), int(os.environ.get('TAG_Y', 1000)), int(os.environ.get('TAG_STEP', 136))

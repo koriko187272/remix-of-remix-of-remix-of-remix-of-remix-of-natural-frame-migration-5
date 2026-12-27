@@ -221,3 +221,4 @@
 - [x] Poster Beauty "We are open" dengan foto atas dan bawah (Cewek Terbaru, paling atas)
 - [x] Poster Beauty "We are open" gaya postingan Instagram dengan label layanan (Cewek Terbaru, paling atas)
 - [x] We Are Open (Foto Atas Bawah dan Gaya Instagram): alat catok terlihat jelas di foto bawah
+- [x] We Are Open (kedua slide): wajah pelanggan yang memakai steamer terlihat, catokan di foto bawah tetap tampak
