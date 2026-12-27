@@ -15,7 +15,7 @@ def test_start_price_in_k():
     assert harga_promo('Start 105K') == 'Start 52.500'
 
 def test_price_list_is_complete():
-    assert sum(len(rows) for _, secs in SLIDES for _, rows in secs) == 88
+    assert sum(len(rows) for _, secs in SLIDES for _, rows in secs) == 87
 
 def test_beauty_categories_the_owner_wants_apart_have_their_own_slide():
     tabs = {tab: [t for t, _ in secs] for tab, secs in SLIDES}
@@ -48,6 +48,9 @@ def test_beauty_plain_nail_prices_the_owner_set_on_27_dec():
     assert beauty_promo('Kuku asli polos · cat bagus') == ('80.000', '40.000')
     names = [r[0] for r in SLIDES[0][1][0][1]]
     assert 'Press On Nail' not in names and not any('glitter' in n for n in names)
+
+def test_beauty_fake_nail_row_is_removed():
+    assert all(r[0] != 'Fake nail' for _, secs in SLIDES for _, rows in secs for r in rows)
 
 def test_beauty_kuku_asli_motif_is_removed():
     assert all(r[0] != 'Kuku asli motif' for _, secs in SLIDES for _, rows in secs for r in rows)

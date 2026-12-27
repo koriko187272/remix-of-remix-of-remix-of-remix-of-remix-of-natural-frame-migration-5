@@ -238,3 +238,4 @@
 - [x] Slide Nail: tambah Press on nail polos cat bagus 140.000, cat biasa 95.000, kuku asli polos cat bagus 80.000
 - [x] Slide Nail: "Kuku asli polos/glitter" jadi "Kuku asli polos" (tulisan glitter dihapus)
 - [x] Slide Nail: baris kuku asli polos 35.000 diberi keterangan "cat biasa"
+- [x] Slide Nail: baris "Fake nail" dihapus

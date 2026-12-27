@@ -38,7 +38,7 @@ SLIDES_DASAR = [
     ('Nail', [('Nail Art & Design', [
         ('Press on nail polos · cat bagus', '140.000'), ('Press on nail polos · cat biasa', '95.000'),
         ('Kuku asli polos · cat biasa', '50.000'), ('Kuku asli polos · cat bagus', '80.000'),
-        ('Kuku asli cat eye', '100.000'), ('Kuku asli full cat eye + chrome', '150.000'), ('Fake nail', '100.000'),
+        ('Kuku asli cat eye', '100.000'), ('Kuku asli full cat eye + chrome', '150.000'),
         ('Motif', '5.000 - 10.000'), ('Kuku palsu full cat eye + chrome', '250.000'), ('Motif sulit', '10.000 - 15.000'),
         ('Kuku asli kaki', '50.000'), ('Tambah aksesoris', '2.000 - 3.000'), ('Tambah nail 1 jari', '10.000'),
         ('Remover nail', '25.000')])]),
