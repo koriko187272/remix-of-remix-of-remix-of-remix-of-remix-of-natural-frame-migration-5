@@ -239,3 +239,4 @@
 - [x] Slide Nail: "Kuku asli polos/glitter" jadi "Kuku asli polos" (tulisan glitter dihapus)
 - [x] Slide Nail: baris kuku asli polos 35.000 diberi keterangan "cat biasa"
 - [x] Slide Nail: baris "Fake nail" dihapus
+- [x] Poster Desember Ceria: syarat reservasi dihapus, diganti wajib follow Instagram atau TikTok GGS Beauty
