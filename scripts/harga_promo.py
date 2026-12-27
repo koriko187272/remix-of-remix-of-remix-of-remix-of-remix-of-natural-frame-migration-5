@@ -12,7 +12,7 @@ DISKON_PROMO_BEAUTY = 0.5                                    # GGS Beauty curren
 DISKON_BEAUTY = {'Bundling Package': 0, 'Haircuts & Styling': 0.2}   # GGS Beauty section title -> discount; 0 means normal price only; Hair is 20% (owner, Desember Ceria)
 TANPA_DISKON = {'Motif', 'Motif sulit', 'Tambah aksesoris'}  # rows that stay at the normal price
 TANPA_DISKON_SEKSI = {('Khusus Treatment Anak', 'Potong rambut')}   # (section, row) that stays at the normal price: the children's haircut
-HARGA_KHUSUS = {'Kuku asli polos/glitter': '35.000', 'Kuku asli kaki': '35.000', 'Nail art': '35.000'}     # row -> promo price set by the owner
+HARGA_KHUSUS = {'Kuku asli polos': '35.000', 'Kuku asli kaki': '35.000', 'Nail art': '35.000'}     # row -> promo price set by the owner
 
 def rupiah(n):
     return f'{n:,}'.replace(',', '.')
@@ -36,7 +36,8 @@ def promo_baris(name, normal, diskon=DISKON, seksi=None):
 # each on a slide of its own, never sharing one.
 SLIDES_DASAR = [
     ('Nail', [('Nail Art & Design', [
-        ('Press On Nail', '50.000 - 100.000'), ('Kuku asli polos/glitter', '50.000'),
+        ('Press on nail polos · cat bagus', '140.000'), ('Press on nail polos · cat biasa', '95.000'),
+        ('Kuku asli polos', '50.000'), ('Kuku asli polos · cat bagus', '80.000'),
         ('Kuku asli cat eye', '100.000'), ('Kuku asli full cat eye + chrome', '150.000'), ('Fake nail', '100.000'),
         ('Motif', '5.000 - 10.000'), ('Kuku palsu full cat eye + chrome', '250.000'), ('Motif sulit', '10.000 - 15.000'),
         ('Kuku asli kaki', '50.000'), ('Tambah aksesoris', '2.000 - 3.000'), ('Tambah nail 1 jari', '10.000'),

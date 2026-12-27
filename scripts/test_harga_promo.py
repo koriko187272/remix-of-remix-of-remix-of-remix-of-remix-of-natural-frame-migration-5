@@ -15,7 +15,7 @@ def test_start_price_in_k():
     assert harga_promo('Start 105K') == 'Start 52.500'
 
 def test_price_list_is_complete():
-    assert sum(len(rows) for _, secs in SLIDES for _, rows in secs) == 86
+    assert sum(len(rows) for _, secs in SLIDES for _, rows in secs) == 88
 
 def test_beauty_categories_the_owner_wants_apart_have_their_own_slide():
     tabs = {tab: [t for t, _ in secs] for tab, secs in SLIDES}
@@ -39,8 +39,15 @@ def test_beauty_bundling_is_not_in_the_promo():
                 assert len(rows) == 8 and all(promo_baris(r[0], r[1], DISKON_BEAUTY.get(title, DISKON_PROMO_BEAUTY)) is None for r in rows)
 
 def test_beauty_plain_nails_are_35000():
-    assert beauty_promo('Kuku asli polos/glitter') == ('50.000', '35.000')
+    assert beauty_promo('Kuku asli polos') == ('50.000', '35.000')
     assert beauty_promo('Kuku asli kaki') == ('50.000', '35.000')
+
+def test_beauty_plain_nail_prices_the_owner_set_on_27_dec():
+    assert beauty_promo('Press on nail polos · cat bagus') == ('140.000', '70.000')
+    assert beauty_promo('Press on nail polos · cat biasa') == ('95.000', '47.500')
+    assert beauty_promo('Kuku asli polos · cat bagus') == ('80.000', '40.000')
+    names = [r[0] for r in SLIDES[0][1][0][1]]
+    assert 'Press On Nail' not in names and not any('glitter' in n for n in names)
 
 def test_beauty_kuku_asli_motif_is_removed():
     assert all(r[0] != 'Kuku asli motif' for _, secs in SLIDES for _, rows in secs for r in rows)

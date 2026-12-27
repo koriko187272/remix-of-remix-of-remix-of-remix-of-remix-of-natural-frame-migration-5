@@ -235,3 +235,5 @@
 - [x] Harga Beauty dipisah jadi 10 slide: Colouring (termasuk Highlight), Creambath, Massage, Face & MeniPedi, Bundling dan Anak masing-masing sendiri
 - [x] Harga Beauty slide Hair: diskon 20% untuk semua baris (termasuk potong rambut), dipasang dan diuji unduh.
 - [x] Harga normal Beauty naik 5.000 kecuali nail art; slide 2-10 Harga Beauty dibuat ulang, Barber tetap.
+- [x] Slide Nail: tambah Press on nail polos cat bagus 140.000, cat biasa 95.000, kuku asli polos cat bagus 80.000
+- [x] Slide Nail: "Kuku asli polos/glitter" jadi "Kuku asli polos" (tulisan glitter dihapus)
