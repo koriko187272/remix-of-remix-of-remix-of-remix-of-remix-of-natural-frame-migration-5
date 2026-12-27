@@ -224,3 +224,4 @@
 - [x] We Are Open (kedua slide): wajah pelanggan yang memakai steamer terlihat, catokan di foto bawah tetap tampak
 - [x] Poster hasil potongan Cowok "Taper" dari tiga foto pemilik dengan beautiful light (Hasil Potong Cowok, paling atas)
 - [x] Judul TAPER tanpa bintang
+- [x] Poster Taper: tulisan kecil "HASIL POTONGAN" di atas judul dihapus

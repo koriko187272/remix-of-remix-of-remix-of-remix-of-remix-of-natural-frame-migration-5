@@ -2,7 +2,7 @@
 close-up tiles stacked on the right, split by gold lines; header (paper veil, two logos keyed off FRAME, kicker and
 block-lettering title art) and gold footer ribbon as build_before_after_cowok.py. Photos go through beauty_light.py first.
 Usage: build_hasil_potongan_cowok.py OUT MAIN TILE1 TILE2 (env FRAME, FONTS, JUDUL_ART, ART_W, ART_Y, NAMA,
-MAIN_OX, TILE1 and TILE2 as "cx,cy,zoom"). BINGKAI=0 drops the frame: no logos, veil or footer ribbon, the photos fill the
+KICKER for an optional small line above the title, MAIN_OX, TILE1 and TILE2 as "cx,cy,zoom"). BINGKAI=0 drops the frame: no logos, veil or footer ribbon, the photos fill the
 whole poster and the kicker, title and tagline pill sit over the main photo (ART_Y near 150)."""
 import os, sys
 import numpy as np
@@ -14,7 +14,7 @@ FONTS = os.environ.get('FONTS', '/tmp/taper/fonts/')
 ART = os.environ.get('JUDUL_ART', 'src/assets/ggs-judul-taper.png')
 BINGKAI = os.environ.get('BINGKAI', '1') != '0'
 ART_W, ART_Y = int(os.environ.get('ART_W', 900)), int(os.environ.get('ART_Y', 520 if BINGKAI else 170))
-HEAD, KICKER, TAG = os.environ.get('NAMA', 'TAPER'), 'H A S I L   P O T O N G A N', 'Potong rapi di GGS Barber'
+HEAD, KICKER, TAG = os.environ.get('NAMA', 'TAPER'), os.environ.get('KICKER', ''), 'Potong rapi di GGS Barber'
 MAIN_OX = int(os.environ.get('MAIN_OX', 190))
 TILES = [tuple(float(v) for v in os.environ.get(k, d).split(',')) for k, d in (('TILE1', '.54,.44,1.5'), ('TILE2', '.5,.53,1.2'))]
 W, H = 2160, 2880
@@ -66,7 +66,7 @@ if BINGKAI: img.paste(Image.new('RGB', (W, 570), (8, 8, 8)), (0, 0), Image.froma
 
 d = ImageDraw.Draw(img)
 kf = F('Poppins-SemiBold', 50); kw = d.textlength(KICKER, font=kf)
-if not BINGKAI: d.rounded_rectangle((CX - kw / 2 - 50, ART_Y - 104, CX + kw / 2 + 50, ART_Y - 12), radius=46, fill=INK)
+if KICKER and not BINGKAI: d.rounded_rectangle((CX - kw / 2 - 50, ART_Y - 104, CX + kw / 2 + 50, ART_Y - 12), radius=46, fill=INK)
 d.text((CX, ART_Y - 50 - (0 if BINGKAI else 6)), KICKER, font=kf, fill=INK if BINGKAI else GL, anchor='mm')
 if os.path.exists(ART):
     art = Image.open(ART).convert('RGBA'); art = art.crop(art.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox())
