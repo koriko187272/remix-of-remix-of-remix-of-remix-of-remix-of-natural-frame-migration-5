@@ -226,3 +226,4 @@
 - [x] Judul TAPER tanpa bintang
 - [x] Poster Taper: tulisan kecil "HASIL POTONGAN" di atas judul dihapus
 - [x] Poster Taper: ketiga foto diganti dengan foto baru dari pemilik (beautiful light)
+- [x] Judul TAPER (1 baris) kombinasi putih dan kuning seperti judul 2 baris (TA putih, PER kuning)
