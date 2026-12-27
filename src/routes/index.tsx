@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import harga1 from "@/assets/ggs-harga-desember-ceria-beauty-50-1-nail.png";
-import harga2 from "@/assets/ggs-harga-desember-ceria-beauty-50-2-hair.png";
+import harga2 from "@/assets/ggs-harga-desember-ceria-beauty-2-hair-20.png";
 import harga3 from "@/assets/ggs-harga-desember-ceria-beauty-50-3-colouring.png";
 import harga4 from "@/assets/ggs-harga-desember-ceria-beauty-50-4-creambath.png";
 import harga5 from "@/assets/ggs-harga-desember-ceria-beauty-50-5-treatment.png";
@@ -131,7 +131,7 @@ const PROMO: Poster[] = [
 
 const HARGA_BEAUTY: Poster[] = [
   { label: "Nail", src: harga1, file: "ggs-beauty-harga-promo-1-nail-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Nail: harga normal dicoret dan harga diskon 50%, kuku asli polos dan kuku asli kaki 35.000, motif dan aksesoris tidak diskon" },
-  { label: "Hair", src: harga2, file: "ggs-beauty-harga-promo-2-hair-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Hair: Haircuts & Styling harga normal, tidak termasuk promo" },
+  { label: "Hair", src: harga2, file: "ggs-beauty-harga-promo-2-hair-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Hair: Haircuts & Styling diskon 20%, harga normal dicoret dan harga promo di sebelahnya" },
   { label: "Colouring", src: harga3, file: "ggs-beauty-harga-promo-3-colouring-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Colouring full warna tanpa bleaching, dengan bleaching dan highlight: harga normal dicoret dan harga diskon 50%" },
   { label: "Creambath", src: harga4, file: "ggs-beauty-harga-promo-4-creambath-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Creambath: harga normal dicoret dan harga diskon 50%" },
   { label: "Treatment", src: harga5, file: "ggs-beauty-harga-promo-5-treatment-HD.png", alt: "GGS Beauty harga promo Desember Ceria, hanya Senin 28 Desember 2026, Hair Treatment, Keratin Treatment dan Keratin Smoothing: harga normal dicoret dan harga diskon 50%" },

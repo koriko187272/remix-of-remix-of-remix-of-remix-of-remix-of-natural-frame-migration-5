@@ -233,3 +233,4 @@
 - [x] Slide Harga Beauty dan Cowok memakai tampilan Desember Ceria (judul balon satu baris, latar liburan, Senin 28 Des 2026)
 - [x] Poster Desember Ceria tanpa pita kertas hiasan di sekitar judul (pita kontak bawah tetap)
 - [x] Harga Beauty dipisah jadi 10 slide: Colouring (termasuk Highlight), Creambath, Massage, Face & MeniPedi, Bundling dan Anak masing-masing sendiri
+- [x] Harga Beauty slide Hair: diskon 20% untuk semua baris (termasuk potong rambut), dipasang dan diuji unduh.
