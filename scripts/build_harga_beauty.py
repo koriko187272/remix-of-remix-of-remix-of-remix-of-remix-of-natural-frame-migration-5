@@ -83,7 +83,7 @@ def slide(slides, T, i, disc):                       # disc: section title -> di
             name, normal = r[0], r[1]; h = rh * wt(r)
             my = y + h / 2
             if k: d.line((xl, y, xp, y), fill=T['row'], width=3)
-            promo = promo_baris(name, normal, dk)
+            promo = promo_baris(name, normal, dk, title)
             ow, pw = (d.textlength(normal, font=of_), d.textlength(promo, font=pf)) if promo else (d.textlength('TIDAK DISKON', font=F('dm-sans-700-normal', 30)) if dk else 0, d.textlength(normal, font=pf))
             xo = min(xn, xp - pw - 60)                             # wide price ranges push the normal price left
             main, _, sub = name.partition(' · ')

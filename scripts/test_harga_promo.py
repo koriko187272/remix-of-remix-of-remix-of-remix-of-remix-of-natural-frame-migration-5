@@ -28,7 +28,7 @@ def beauty_promo(name):
     for _, secs in SLIDES:
         for title, rows in secs:
             for r in rows:
-                if r[0] == name: return r[1], promo_baris(r[0], r[1], DISKON_BEAUTY.get(title, DISKON_PROMO_BEAUTY))
+                if r[0] == name: return r[1], promo_baris(r[0], r[1], DISKON_BEAUTY.get(title, DISKON_PROMO_BEAUTY), title)
     raise KeyError(name)
 
 def test_beauty_bundling_is_not_in_the_promo():
@@ -53,10 +53,11 @@ def test_beauty_promo_is_50_percent_off():
     assert beauty_promo('Masker ketombe') == ('150.000', '75.000')
     assert beauty_promo('Treatment kutu dewasa + catok') == ('200.000', '100.000')
 
-def test_beauty_haircut_and_styling_is_not_in_the_promo():
+def test_beauty_hair_is_20_percent_off():
     rows = [r for _, secs in SLIDES for t, rs in secs if t == 'Haircuts & Styling' for r in rs]
-    assert len(rows) == 15 and all(beauty_promo(r[0])[1] is None for r in rows if r[0] != 'Potong rambut')
-    assert all(promo_baris(r[0], r[1], DISKON_BEAUTY['Haircuts & Styling']) is None for r in rows)
+    assert len(rows) == 15 and all(promo_baris(r[0], r[1], DISKON_BEAUTY['Haircuts & Styling'], 'Haircuts & Styling') == harga_promo(r[1], .2) for r in rows)
+    assert beauty_promo('Cuci rambut') == ('25.000', '20.000') and beauty_promo('Cuci curly') == ('55.000', '44.000')
+    assert beauty_promo('Potong cuci curly') == ('90.000', '72.000') and beauty_promo('Potong rambut') == ('50.000', '40.000')
 
 def cowok_promo(name):
     for _, secs in SLIDES_COWOK:
@@ -76,7 +77,7 @@ def test_cowok_hair_styling_is_50_percent_off():
     assert cowok_promo('Colouring Bleaching') == '175.000'
 
 def test_beauty_children_haircut_is_not_in_the_promo_but_other_children_treatments_are():
-    kids = dict((r[0], promo_baris(r[0], r[1], DISKON_BEAUTY.get(t, DISKON_PROMO_BEAUTY))) for _, secs in SLIDES for t, rs in secs if t == 'Khusus Treatment Anak' for r in rs)
+    kids = dict((r[0], promo_baris(r[0], r[1], DISKON_BEAUTY.get(t, DISKON_PROMO_BEAUTY), t)) for _, secs in SLIDES for t, rs in secs if t == 'Khusus Treatment Anak' for r in rs)
     assert kids['Potong rambut'] is None and kids['Creambath'] == '40.000'
 
 def test_beauty_children_nail_art_and_lice_match_the_main_list():

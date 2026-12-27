@@ -9,8 +9,9 @@ DISKON_PROMO_COWOK = 0.5                                     # GGS Cowok current
 DISKON_COWOK = {'Hair Cut': 0, 'Addition': 0, 'Paket Ekonomis': 0}   # GGS Cowok section title -> discount; 0 means normal price only
 
 DISKON_PROMO_BEAUTY = 0.5                                    # GGS Beauty current promo (Desember Ceria, 28 Dec 2026): 50% off unless listed below
-DISKON_BEAUTY = {'Bundling Package': 0, 'Haircuts & Styling': 0}   # GGS Beauty section title -> discount; 0 means normal price only
-TANPA_DISKON = {'Motif', 'Motif sulit', 'Tambah aksesoris', 'Potong rambut'}  # rows that stay at the normal price (haircuts, also the children's one)
+DISKON_BEAUTY = {'Bundling Package': 0, 'Haircuts & Styling': 0.2}   # GGS Beauty section title -> discount; 0 means normal price only; Hair is 20% (owner, Desember Ceria)
+TANPA_DISKON = {'Motif', 'Motif sulit', 'Tambah aksesoris'}  # rows that stay at the normal price
+TANPA_DISKON_SEKSI = {('Khusus Treatment Anak', 'Potong rambut')}   # (section, row) that stays at the normal price: the children's haircut
 HARGA_KHUSUS = {'Kuku asli polos/glitter': '35.000', 'Kuku asli kaki': '35.000', 'Nail art': '35.000'}     # row -> promo price set by the owner
 
 def rupiah(n):
@@ -25,9 +26,9 @@ def harga_promo(normal, diskon=DISKON):
         return rupiah(round(int(t.replace('.', '')) * (1 - diskon)))
     return re.sub(r'(\d[\d.]*)(K)?', half, normal)
 
-def promo_baris(name, normal, diskon=DISKON):
+def promo_baris(name, normal, diskon=DISKON, seksi=None):
     """Promo price of one row, or None when the row is sold at the normal price."""
-    if not diskon or name in TANPA_DISKON: return None
+    if not diskon or name in TANPA_DISKON or (seksi, name) in TANPA_DISKON_SEKSI: return None
     return HARGA_KHUSUS.get(name) or harga_promo(normal, diskon)
 
 # (tab label, [(section title, [(treatment, normal price)])]). One slide per tab: the owner wants Colouring, Creambath, Massage, Bundling and Anak
